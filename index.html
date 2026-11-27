@@ -980,6 +980,7 @@
     let historyFilter = 'ALL';
     // incomeScope: 'CURRENT' (auto-reset tgl 1 bulan berjalan WIB), 'ALL' (total semua bulan), atau 'YYYY-MM'
     let incomeScope = 'CURRENT';
+    let lastSyncedDate = '';
 
     function fmtRp(n) {
       const val = Math.round(Number(n) || 0);
@@ -1016,13 +1017,32 @@
     }
 
     function getTodayWIB() {
-      const now = new Date();
-      const wib = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (7 * 3600000));
+      // Date.now() sudah berbasis UTC, jadi cukup tambah +7 jam untuk WIB (UTC+7)
+      const wib = new Date(Date.now() + (7 * 3600000));
       return wib.toISOString().slice(0, 10);
     }
 
     function getCurrentMonthWIB() {
       return getTodayWIB().slice(0, 7);
+    }
+
+    function syncTodayDate(forceInput) {
+      const today = getTodayWIB();
+      const dateInput = document.getElementById('inTanggal');
+      const dayChanged = Boolean(lastSyncedDate && today !== lastSyncedDate);
+      const monthChanged = Boolean(lastSyncedDate && today.slice(0, 7) !== lastSyncedDate.slice(0, 7));
+
+      if (dateInput) {
+        if (forceInput || !dateInput.value || (dayChanged && dateInput.value === lastSyncedDate)) {
+          dateInput.value = today;
+        }
+      }
+
+      lastSyncedDate = today;
+
+      if (dayChanged || monthChanged) {
+        renderAll();
+      }
     }
 
     function escapeHtml(str) {
@@ -1230,7 +1250,7 @@
       document.getElementById('btnIncCurrent').classList.toggle('active', isCurSelected);
       document.getElementById('btnIncAll').classList.toggle('active', m.isAllTimeIncome);
 
-      document.getElementById('periodLabel').textContent = 'Data: ' + m.periodLabel;
+      document.getElementById('periodLabel').textContent = fmtDayDateLabel(getTodayWIB()) + ' • Data: ' + m.periodLabel;
 
       if (m.isAllTimeIncome) {
         document.getElementById('heroIncomeTitle').textContent = 'Total Pemasukan Kotor (Semua Bulan)';
@@ -1806,6 +1826,7 @@
       document.getElementById('inNominal').value = '';
       document.getElementById('inDeskripsi').value = '';
       document.getElementById('inCustomCat').value = '';
+      syncTodayDate(true);
       updatePreview();
       renderAll();
       switchTab('dashboard');
@@ -1942,6 +1963,9 @@
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.getElementById('view-' + name).classList.add('active');
+      if (name === 'input') {
+        syncTodayDate(false);
+      }
       window.scrollTo(0, 0);
     }
 
@@ -1952,7 +1976,12 @@
       CLEAN_HTML_TEMPLATE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 
       transactions = loadTransactions();
-      document.getElementById('inTanggal').value = getTodayWIB();
+      syncTodayDate(true);
+      window.addEventListener('focus', function() { syncTodayDate(false); });
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'visible') syncTodayDate(false);
+      });
+      setInterval(function() { syncTodayDate(false); }, 60000);
       setType('Pemasukan');
       renderAll();
 
