@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Megamind Finance</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #1a2640;
+      --border: #243352;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+    }
+
+    .app {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 16px 14px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      display: inline-block;
+    }
+    .brand span.accent { color: var(--blue); }
+    .subtitle { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .pill-status {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #13223b 0%, #0f1b30 100%);
+      border-color: #27406b;
+    }
+    .label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+    }
+    .hero-val {
+      font-size: 30px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      letter-spacing: -0.5px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .badge-warn { background: var(--amber-soft); color: var(--amber); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* Income Month Switcher inside Hero */
+    .income-controls {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 11px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .mini-tab {
+      background: #0d1526;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-tab.active {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .month-select {
+      flex: 1;
+      min-width: 125px;
+      background: #0d1526;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+    .hero-companion {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mini-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .mini-val {
+      font-size: 18px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .mini-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+    .text-blue { color: var(--blue); }
+    .text-amber { color: var(--amber); }
+
+    /* Progress Bars */
+    .bar-row { margin-top: 11px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+    .bar-track {
+      height: 8px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill-web { height: 100%; background: var(--green); border-radius: 999px; transition: width 0.3s ease; }
+    .bar-fill-wa { height: 100%; background: var(--blue); border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Alert Banner */
+    .alert {
+      background: var(--amber-soft);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    /* Monthly Income Table */
+    .month-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 8px;
+      border-bottom: 1px solid #1e293b;
+      border-radius: 8px;
+      cursor: pointer;
+      gap: 8px;
+    }
+    .month-row:last-child { border-bottom: none; }
+    .month-row.selected-month {
+      background: rgba(34, 197, 94, 0.10);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .month-row.total-row {
+      margin-top: 6px;
+      background: #0d1526;
+      border: 1px solid var(--border);
+    }
+    .month-name { font-size: 13px; font-weight: 700; }
+    .month-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .month-val { font-size: 14px; font-weight: 800; color: var(--green); text-align: right; white-space: nowrap; }
+
+    /* Mini SVG Chart */
+    .chart-wrap {
+      overflow-x: auto;
+      padding-top: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chart-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 4px;
+    }
+    .chart-tip {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Form Controls */
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #0d1526;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--card-2); color: var(--text); }
+    .seg-btn.active[data-type="Pemasukan"] { background: var(--green-soft); color: var(--green); }
+    .seg-btn.active[data-type="Pengeluaran"] { background: var(--red-soft); color: var(--red); }
+    .seg-btn.active[data-type="Tabungan"] { background: var(--blue-soft); color: var(--blue); }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: #0d1526;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 16px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--blue); }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .chip {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active-chip {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .chip:active { transform: scale(0.96); }
+
+    .preview-box {
+      background: #0d1526;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: block;
+      text-align: center;
+      margin-bottom: 9px;
+    }
+    .btn:last-child { margin-bottom: 0; }
+    .btn-primary { background: var(--green); color: #052e16; }
+    .btn-blue { background: var(--blue); color: #082f49; }
+    .btn-outline {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+
+    /* History Date Filter & Sort Panel */
+    .filter-panel {
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .compact-input, .compact-select {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 9px;
+      font-size: 13px;
+      outline: none;
+    }
+    .compact-label {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .filter-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .fsum-lbl { font-size: 10px; color: var(--muted); font-weight: 700; }
+    .fsum-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
+
+    /* Transaction List */
+    .search-box {
+      width: 100%;
+      background: #0d1526;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 11px 0;
+      border-bottom: 1px solid #1e293b;
+      gap: 10px;
+    }
+    .tx-item:last-child { border-bottom: none; }
+    .tx-title { font-size: 13px; font-weight: 700; }
+    .tx-meta { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .tx-right { text-align: right; flex-shrink: 0; }
+    .tx-amt { font-size: 14px; font-weight: 800; white-space: nowrap; }
+    .tx-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .del-btn {
+      margin-top: 5px;
+      background: transparent;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: var(--red);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      z-index: 50;
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 500px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 12px 4px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--blue); border-top: 2px solid var(--blue); }
+
+    /* PIN Lock Screen */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+    .note-box {
+      background: #0d1526;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Layar Kunci PIN (Opsional, diatur di tab Data) -->
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="brand" style="justify-content:center; font-size:22px; margin-bottom:6px;">
+        MEGA<span class="accent">MIND</span>
+      </div>
+      <div class="subtitle" style="margin-bottom:18px;">Masukkan PIN untuk membuka buku kas</div>
+      <div class="field">
+        <input id="pinUnlockInput" type="password" inputmode="numeric" placeholder="PIN..." style="text-align:center; letter-spacing:4px; font-size:18px;" />
+      </div>
+      <button class="btn btn-primary" onclick="checkPinUnlock()">Buka Aplikasi</button>
+      <div id="pinError" class="text-red" style="font-size:12px; margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <div class="app">
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div>
+        <div class="brand"><span class="brand-dot"></span> MEGA<span class="accent">MIND</span> FINANCE</div>
+        <div id="periodLabel" class="subtitle">Memuat data...</div>
+      </div>
+      <button class="pill-status" onclick="switchTab('backup')">Backup</button>
+    </div>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div id="bcaAlert" class="alert"></div>
+
+      <!-- Hero Pemasukan (Auto-Reset tiap Tanggal 1 Bulan Baru + Sortir Per Bulan & Total) -->
+      <div class="card hero-card">
+        <div class="income-controls">
+          <button id="btnIncCurrent" class="mini-tab active" onclick="setIncomeScope('CURRENT')">Bulan Ini</button>
+          <button id="btnIncAll" class="mini-tab" onclick="setIncomeScope('ALL')">Total Semua</button>
+          <select id="incomeMonthSelect" class="month-select" onchange="setIncomeScope(this.value)"></select>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+          <div id="heroIncomeTitle" class="label">Pemasukan Kotor (Bulan Ini)</div>
+          <span id="autoResetBadge" class="badge badge-blue">Auto-Reset Tgl 1</span>
+        </div>
+
+        <div id="valIncome" class="hero-val">Rp 0</div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; flex-wrap:wrap; gap:6px;">
+          <span id="valMarginBadge" class="badge">Margin Kas 0%</span>
+          <span id="valTxCount" class="subtitle">0 order</span>
+        </div>
+
+        <div class="hero-companion">
+          <span id="companionLabel" class="subtitle">Akumulasi Total Semua Bulan</span>
+          <strong id="companionVal" class="text-green">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <div id="lblDailyAvg" class="label">Rata-Rata / Hari</div>
+          <div id="valDailyAvg" class="mini-val text-green">Rp 0</div>
+          <div id="valActiveDays" class="mini-sub">0 hari aktif</div>
+        </div>
+        <div class="mini-card">
+          <div class="label">Beban + Fee (Total)</div>
+          <div id="valExpense" class="mini-val text-red">Rp 0</div>
+          <div id="valFeeSub" class="mini-sub">Fee Web: Rp 0</div>
+        </div>
+      </div>
+
+      <div class="label" style="margin: 4px 2px 8px;">Posisi Saldo Rekening (Akumulasi • Tidak Reset)</div>
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="label">Operasional BCA</div>
+          <div id="valBca" class="mini-val">Rp 0</div>
+          <div id="valBcaStatus" class="mini-sub">Auto 80% - Fee Web</div>
+        </div>
+        <div class="mini-card">
+          <div class="label">Tabungan SeaBank</div>
+          <div id="valSeaBank" class="mini-val text-blue">Rp 0</div>
+          <div class="mini-sub">Auto-Save 20%</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="label">Total Kas Bersih Gabungan</div>
+          <div id="valNetCash" style="font-size:17px; font-weight:800; color:var(--green);">Rp 0</div>
+        </div>
+        <div class="subtitle" id="sourceScopeLabel" style="margin-top:4px;">Sumber Pemasukan: Bulan Ini</div>
+        <div class="bar-row">
+          <div class="bar-head">
+            <span>Ebook via Website</span>
+            <strong id="valWebLabel">Rp 0 (0%)</strong>
+          </div>
+          <div class="bar-track"><div id="barWeb" class="bar-fill-web" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head">
+            <span>Ebook via WhatsApp (0% Fee)</span>
+            <strong id="valWaLabel">Rp 0 (0%)</strong>
+          </div>
+          <div class="bar-track"><div id="barWa" class="bar-fill-wa" style="width:0%"></div></div>
+        </div>
+        <div class="preview-row" style="margin-top:12px; padding-top:10px; border-top:1px solid #1e293b; font-size:12px;">
+          <span class="subtitle">Laba Bisnis Murni Total (di luar Pribadi &amp; Kosan)</span>
+          <strong id="valBizProfit" class="text-blue">Rp 0</strong>
+        </div>
+      </div>
+
+      <!-- Rekap & Sortir Pemasukan Per Bulan & Total -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px;">
+          <div class="label">Rekap Pemasukan Per Bulan</div>
+          <select id="monthRecapSort" class="compact-select" style="width:auto; padding:4px 8px; font-size:11px;" onchange="renderAll()">
+            <option value="DATE_DESC">Bulan Terbaru</option>
+            <option value="DATE_ASC">Bulan Terlama</option>
+            <option value="REV_DESC">Omzet Tertinggi</option>
+          </select>
+        </div>
+        <div id="monthlyRecapList"></div>
+      </div>
+
+      <!-- Grafik Tren Harian (Offline SVG) -->
+      <div class="card">
+        <div class="label">Tren Pemasukan vs Beban Harian (Ketuk Batang)</div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:var(--green);"></span>Pemasukan</span>
+          <span><span class="legend-dot" style="background:var(--red);"></span>Pengeluaran + Fee</span>
+        </div>
+        <div id="dailyChartWrap" class="chart-wrap"></div>
+        <div id="chartTip" class="chart-tip">Ketuk salah satu tanggal pada grafik untuk lihat detail harian.</div>
+      </div>
+
+      <!-- Rincian Pengeluaran Terbesar -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div class="label">Rincian Alokasi Pengeluaran &amp; Fee (Total)</div>
+          <span id="valCatCount" class="subtitle">0 pos</span>
+        </div>
+        <div id="topCategories" style="font-size:13px;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INPUT TRANSAKSI -->
+    <section id="view-input" class="view">
+      <div class="card">
+        <div class="seg-control">
+          <button class="seg-btn active" data-type="Pemasukan" onclick="setType('Pemasukan')">+ Pemasukan</button>
+          <button class="seg-btn" data-type="Pengeluaran" onclick="setType('Pengeluaran')">- Pengeluaran</button>
+          <button class="seg-btn" data-type="Tabungan" onclick="setType('Tabungan')">Tabungan</button>
+        </div>
+
+        <div class="field">
+          <label>Tanggal</label>
+          <input id="inTanggal" type="date" />
+        </div>
+
+        <div class="field">
+          <label id="lblKategori">Kanal Penjualan</label>
+          <select id="inKategori" onchange="onCategoryChange()"></select>
+        </div>
+
+        <div id="customCatWrap" class="field" style="display:none;">
+          <label>Nama Kategori Baru</label>
+          <input id="inCustomCat" type="text" placeholder="Contoh: Makan / Claude / Internet" />
+        </div>
+
+        <div class="field">
+          <label>Nominal (Rp)</label>
+          <input id="inNominal" type="number" inputmode="numeric" placeholder="75000" oninput="updatePreview()" />
+          <div id="quickChips" class="chips"></div>
+        </div>
+
+        <div class="field">
+          <label>Deskripsi / Catatan (Opsional)</label>
+          <input id="inDeskripsi" type="text" placeholder="Otomatis terisi jika dikosongkan" />
+        </div>
+
+        <div id="splitPreview" class="preview-box"></div>
+
+        <button class="btn btn-primary" onclick="addTransaction()">Simpan Transaksi</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: RIWAYAT (SORTIR PEMASUKAN & PENGELUARAN BY TANGGAL) -->
+    <section id="view-history" class="view">
+      <div class="card">
+        <input id="searchInput" class="search-box" type="text" placeholder="Cari tanggal, kategori, atau nominal..." oninput="renderHistory()" />
+
+        <!-- Filter Tipe -->
+        <div class="chips" style="margin-top:0; margin-bottom:10px;">
+          <button class="chip active-chip" data-filter="ALL" onclick="setHistoryFilter('ALL')">Semua</button>
+          <button class="chip" data-filter="Pemasukan" onclick="setHistoryFilter('Pemasukan')">Pemasukan</button>
+          <button class="chip" data-filter="Pengeluaran" onclick="setHistoryFilter('Pengeluaran')">Pengeluaran</button>
+          <button class="chip" data-filter="Tabungan" onclick="setHistoryFilter('Tabungan')">Tabungan</button>
+        </div>
+
+        <!-- Panel Sortir & Filter Tanggal -->
+        <div class="filter-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <span class="label">Sortir &amp; Filter Tanggal</span>
+            <button type="button" class="mini-tab" style="padding:4px 8px; font-size:10px;" onclick="resetHistoryFilters()">Reset Filter</button>
+          </div>
+
+          <div class="filter-grid">
+            <div>
+              <label class="compact-label">Filter Waktu</label>
+              <select id="histDateMode" class="compact-select" onchange="onHistDateModeChange()">
+                <option value="ALL">Semua Tanggal</option>
+                <option value="SINGLE">1 Tanggal Spesifik</option>
+                <option value="RANGE">Rentang Tanggal</option>
+                <option value="MONTH">Per Bulan</option>
+              </select>
+            </div>
+            <div>
+              <label class="compact-label">Urutkan (Sortir)</label>
+              <select id="histSortOrder" class="compact-select" onchange="renderHistory()">
+                <option value="DATE_DESC">Tanggal: Terbaru</option>
+                <option value="DATE_ASC">Tanggal: Terlama</option>
+                <option value="AMT_DESC">Nominal: Terbesar</option>
+                <option value="AMT_ASC">Nominal: Terkecil</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Input 1 Tanggal -->
+          <div id="histSingleWrap" style="display:none; margin-top:8px;">
+            <label class="compact-label">Pilih Tanggal</label>
+            <input id="histSingleDate" type="date" class="compact-input" onchange="renderHistory()" />
+          </div>
+
+          <!-- Input Rentang Tanggal -->
+          <div id="histRangeWrap" class="filter-grid" style="display:none;">
+            <div>
+              <label class="compact-label">Dari Tanggal</label>
+              <input id="histFromDate" type="date" class="compact-input" onchange="renderHistory()" />
+            </div>
+            <div>
+              <label class="compact-label">Sampai Tanggal</label>
+              <input id="histToDate" type="date" class="compact-input" onchange="renderHistory()" />
+            </div>
+          </div>
+
+          <!-- Input Bulan -->
+          <div id="histMonthWrap" style="display:none; margin-top:8px;">
+            <label class="compact-label">Pilih Bulan</label>
+            <select id="histMonthSelect" class="compact-select" onchange="renderHistory()"></select>
+          </div>
+        </div>
+
+        <!-- Ringkasan Live Hasil Sortir -->
+        <div class="filter-summary">
+          <div>
+            <div class="fsum-lbl">Masuk (Filter)</div>
+            <div id="fsumIn" class="fsum-val text-green">Rp 0</div>
+          </div>
+          <div>
+            <div class="fsum-lbl">Keluar + Fee</div>
+            <div id="fsumOut" class="fsum-val text-red">Rp 0</div>
+          </div>
+          <div>
+            <div class="fsum-lbl">Transaksi</div>
+            <div id="fsumCount" class="fsum-val text-blue">0</div>
+          </div>
+        </div>
+
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: DATA & BACKUP -->
+    <section id="view-backup" class="view">
+      <div class="card">
+        <div class="label" style="margin-bottom:8px;">Simpan &amp; Ekspor Data</div>
+        <div class="note-box">
+          Seluruh transaksi otomatis tersimpan di memori browser HP ini tanpa internet. Pemasukan di Dashboard otomatis <strong>reset setiap tanggal 1 bulan baru</strong> (hanya pemasukan; saldo BCA &amp; SeaBank tetap akumulasi). Lakukan backup berkala agar data 100% aman.
+        </div>
+        <button class="btn btn-primary" onclick="downloadSelfHtml()">Simpan File HTML Terbaru (Data Tertanam)</button>
+        <button class="btn btn-blue" onclick="exportCSV()">Export ke Excel (.csv)</button>
+        <button class="btn btn-outline" onclick="exportJSON()">Download Backup Data (.json)</button>
+        <button class="btn btn-outline" onclick="document.getElementById('restoreFile').click()">Restore dari File Backup (.json)</button>
+        <input id="restoreFile" type="file" accept=".json,application/json" style="display:none;" onchange="importJSON(event)" />
+      </div>
+
+      <div class="card">
+        <div class="label" style="margin-bottom:8px;">Keamanan PIN (Opsional)</div>
+        <div class="field">
+          <label>Pasang PIN (kosongkan untuk mematikan kunci PIN)</label>
+          <input id="setPinInput" type="password" inputmode="numeric" placeholder="Contoh: 2026" />
+        </div>
+        <button class="btn btn-outline" onclick="savePinSetting()">Simpan Pengaturan PIN</button>
+      </div>
+
+      <div class="card">
+        <div class="label" style="margin-bottom:8px;">Reset Data</div>
+        <div class="subtitle" style="margin-bottom:10px;">Mengembalikan buku kas persis ke posisi Excel tanggal 27 November 2026 (72 transaksi, Omzet Rp4.600.000).</div>
+        <button class="btn btn-danger" onclick="resetToExcelData()">Reset ke Data Excel 27 Nov 2026</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
+      <button class="nav-btn" data-tab="input" onclick="switchTab('input')">+ Catat</button>
+      <button class="nav-btn" data-tab="history" onclick="switchTab('history')">Riwayat</button>
+      <button class="nav-btn" data-tab="backup" onclick="switchTab('backup')">Data</button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // DATA EXCEL TERINTEGRASI (8 - 27 NOVEMBER 2026 | 72 TRANSAKSI)
+    // =========================================================================
+    const INITIAL_TRANSACTIONS = /*__DATA_START__*/[{"id": 1, "tanggal": "2026-11-08", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 575000, "seabank": 0, "feeWeb": 0, "bca": 575000, "catatan": "Sumber pendapatan Ebook (Web)"}, {"id": 2, "tanggal": "2026-11-08", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 125000, "seabank": 0, "feeWeb": 0, "bca": 125000, "catatan": "Sumber pendapatan Ebook (WA)"}, {"id": 3, "tanggal": "2026-11-08", "tipe": "Pengeluaran", "pos": "Pengeluaran Harian 8 Nov", "deskripsi": "Pengeluaran Harian 8 November", "kanal": "BCA", "nominal": 40000, "seabank": 0, "feeWeb": 0, "bca": -40000, "catatan": "Operasional / Umum (8 Nov)"}, {"id": 4, "tanggal": "2026-11-09", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 0, "feeWeb": 0, "bca": 75000, "catatan": "Sumber pendapatan Ebook (Web)"}, {"id": 5, "tanggal": "2026-11-09", "tipe": "Pengeluaran", "pos": "Pembelian Pulsa", "deskripsi": "Pembelian Pulsa & Kuota", "kanal": "BCA", "nominal": 22000, "seabank": 0, "feeWeb": 0, "bca": -22000, "catatan": "Utilitas komunikasi harian"}, {"id": 6, "tanggal": "2026-11-09", "tipe": "Pengeluaran", "pos": "Pajak Penjualan & Admin Bank", "deskripsi": "Potongan Pajak Penjualan & Biaya Admin Bank", "kanal": "BCA", "nominal": 39000, "seabank": 0, "feeWeb": 0, "bca": -39000, "catatan": "Rekonsiliasi potongan WD web & admin BCA"}, {"id": 7, "tanggal": "2026-11-09", "tipe": "Pengeluaran", "pos": "Uang Mamah & Beli Parfum", "deskripsi": "Uang untuk Mamah & Pembelian Parfum", "kanal": "BCA", "nominal": 200000, "seabank": 0, "feeWeb": 0, "bca": -200000, "catatan": "Keluarga & kebutuhan pribadi"}, {"id": 8, "tanggal": "2026-11-10", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 0, "feeWeb": 0, "bca": 75000, "catatan": "Sumber pendapatan Ebook (Web)"}, {"id": 9, "tanggal": "2026-11-10", "tipe": "Pengeluaran", "pos": "Biaya Langganan / Tools AI", "deskripsi": "Biaya Langganan / Tools AI", "kanal": "BCA", "nominal": 390000, "seabank": 0, "feeWeb": 0, "bca": -390000, "catatan": "Investasi tools AI produksi konten"}, {"id": 10, "tanggal": "2026-11-10", "tipe": "Pengeluaran", "pos": "Biaya Iklan (Ads)", "deskripsi": "Biaya Iklan (Ads) - 10 Nov", "kanal": "BCA", "nominal": 50000, "seabank": 0, "feeWeb": 0, "bca": -50000, "catatan": "Promosi & pemasaran konten/ebook"}, {"id": 11, "tanggal": "2026-11-10", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 75000, "seabank": 0, "feeWeb": 0, "bca": 75000, "catatan": "Sumber pendapatan Ebook (WA)"}, {"id": 12, "tanggal": "2026-11-10", "tipe": "Tabungan", "pos": "Tabungan - SeaBank", "deskripsi": "Alokasi Tabungan Awal dari BCA ke SeaBank", "kanal": "BCA -> SeaBank", "nominal": 37000, "seabank": 37000, "feeWeb": 0, "bca": -37000, "catatan": "Alokasi manual sebelum aturan otomatis 20% aktif"}, {"id": 13, "tanggal": "2026-11-10", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 14, "tanggal": "2026-11-11", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 125000, "seabank": 25000, "feeWeb": 0, "bca": 100000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 15, "tanggal": "2026-11-11", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 16, "tanggal": "2026-11-11", "tipe": "Pengeluaran", "pos": "Pembuatan / Langganan Landing Page", "deskripsi": "Biaya Pembuatan / Langganan Landing Page", "kanal": "BCA", "nominal": 139000, "seabank": 0, "feeWeb": 0, "bca": -139000, "catatan": "Infrastruktur website & konversi penjualan ebook"}, {"id": 17, "tanggal": "2026-11-11", "tipe": "Pengeluaran", "pos": "Biaya Iklan (Ads)", "deskripsi": "Biaya Iklan (Ads) - 11 Nov", "kanal": "BCA", "nominal": 20000, "seabank": 0, "feeWeb": 0, "bca": -20000, "catatan": "Tambahan biaya promosi & iklan harian"}, {"id": 18, "tanggal": "2026-11-13", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 225000, "seabank": 45000, "feeWeb": 0, "bca": 180000, "catatan": "Penjualan 3 eks ebook via website (Auto 20% SeaBank)"}, {"id": 19, "tanggal": "2026-11-13", "tipe": "Pengeluaran", "pos": "Pembelian Rokok", "deskripsi": "Pembelian Rokok Eceran", "kanal": "BCA", "nominal": 20000, "seabank": 0, "feeWeb": 0, "bca": -20000, "catatan": "Konsumsi pribadi harian (13 Nov)"}, {"id": 20, "tanggal": "2026-11-13", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website (Auto 20% SeaBank)"}, {"id": 21, "tanggal": "2026-11-13", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 200000, "seabank": 40000, "feeWeb": 0, "bca": 160000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 22, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website (Auto 20% SeaBank)"}, {"id": 23, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 200000, "seabank": 40000, "feeWeb": 0, "bca": 160000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 24, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website - Tembus Omzet Rp2 Juta (Auto 20% SeaBank)"}, {"id": 25, "tanggal": "2026-11-14", "tipe": "Pengeluaran", "pos": "Biaya Iklan (Ads)", "deskripsi": "Biaya Iklan (Ads) - 14 Nov", "kanal": "BCA", "nominal": 30000, "seabank": 0, "feeWeb": 0, "bca": -30000, "catatan": "Biaya promosi & iklan harian akhir pekan"}, {"id": 26, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website (Auto 20% SeaBank)"}, {"id": 27, "tanggal": "2026-11-14", "tipe": "Pengeluaran", "pos": "Pembelian Headset", "deskripsi": "Pembelian Headset", "kanal": "BCA", "nominal": 29000, "seabank": 0, "feeWeb": 0, "bca": -29000, "catatan": "Perlengkapan audio / kebutuhan pribadi"}, {"id": 28, "tanggal": "2026-11-14", "tipe": "Pengeluaran", "pos": "Pembelian Face Wash", "deskripsi": "Pembelian Face Wash", "kanal": "BCA", "nominal": 48000, "seabank": 0, "feeWeb": 0, "bca": -48000, "catatan": "Perawatan diri / kebutuhan pribadi"}, {"id": 29, "tanggal": "2026-11-16", "tipe": "Pengeluaran", "pos": "Langganan Google AI & ElevenLabs", "deskripsi": "Biaya Langganan Google AI & ElevenLabs", "kanal": "BCA", "nominal": 201000, "seabank": 0, "feeWeb": 0, "bca": -201000, "catatan": "Rekonsiliasi alokasi Google AI & ElevenLabs (Saldo BCA Rp600.000)"}, {"id": 30, "tanggal": "2026-11-16", "tipe": "Pengeluaran", "pos": "Pembelian Rokok", "deskripsi": "Pembelian Rokok 1 Slop", "kanal": "BCA", "nominal": 180000, "seabank": 0, "feeWeb": 0, "bca": -180000, "catatan": "Pembelian rokok 1 slop (16 Nov)"}, {"id": 31, "tanggal": "2026-11-17", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 32, "tanggal": "2026-11-17", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 33, "tanggal": "2026-11-17", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 34, "tanggal": "2026-11-18", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 35, "tanggal": "2026-11-18", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 36, "tanggal": "2026-11-18", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 37, "tanggal": "2026-11-18", "tipe": "Pengeluaran", "pos": "Uang Mamah & Beli Parfum", "deskripsi": "Uang untuk Mamah", "kanal": "BCA", "nominal": 100000, "seabank": 0, "feeWeb": 0, "bca": -100000, "catatan": "Alokasi uang untuk Mamah (18 Nov)"}, {"id": 38, "tanggal": "2026-11-19", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 39, "tanggal": "2026-11-20", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 40, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 41, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 42, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 43, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 44, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 45, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-3 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 46, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-4 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 47, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-5 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 48, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 49, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-6 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 50, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-7 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 51, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 52, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 53, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 54, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 55, "tanggal": "2026-11-23", "tipe": "Pengeluaran", "pos": "Bayar Kosan", "deskripsi": "Pembayaran Sewa Kosan", "kanal": "BCA", "nominal": 1200000, "seabank": 0, "feeWeb": 0, "bca": -1200000, "catatan": "Pembayaran sewa kosan (23 Nov)"}, {"id": 56, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 57, "tanggal": "2026-11-24", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 58, "tanggal": "2026-11-24", "tipe": "Pengeluaran", "pos": "Langganan CapCut", "deskripsi": "Biaya Langganan CapCut", "kanal": "BCA", "nominal": 160000, "seabank": 0, "feeWeb": 0, "bca": -160000, "catatan": "Biaya langganan editing video CapCut (24 Nov)"}, {"id": 59, "tanggal": "2026-11-24", "tipe": "Pengeluaran", "pos": "Pembelian Pulsa", "deskripsi": "Pembelian Pulsa & Kuota", "kanal": "BCA", "nominal": 25000, "seabank": 0, "feeWeb": 0, "bca": -25000, "catatan": "Utilitas komunikasi harian (24 Nov)"}, {"id": 60, "tanggal": "2026-11-24", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 61, "tanggal": "2026-11-24", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 62, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 63, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 64, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 65, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 66, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-3 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 67, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-4 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 68, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp ke-2 (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 69, "tanggal": "2026-11-26", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 70, "tanggal": "2026-11-26", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 71, "tanggal": "2026-11-27", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 72, "tanggal": "2026-11-27", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}]/*__DATA_END__*/;
+
+    const STORAGE_KEY = 'megamind_finance_txs_v1';
+    const PIN_KEY = 'megamind_finance_pin_v1';
+    const SAFE_BCA_LIMIT = 500000;
+
+    const MONTH_NAMES_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const PERSONAL_CATS = new Set([
+      'Bayar Kosan',
+      'Uang Mamah & Beli Parfum',
+      'Pembelian Rokok',
+      'Pembelian Face Wash',
+      'Pembelian Headset'
+    ]);
+
+    const DEFAULT_EXPENSE_CATS = [
+      'Bayar Kosan',
+      'Biaya Langganan / Tools AI',
+      'Langganan Google AI & ElevenLabs',
+      'Langganan CapCut',
+      'Biaya Iklan (Ads)',
+      'Pembuatan / Langganan Landing Page',
+      'Uang Mamah & Beli Parfum',
+      'Pembelian Rokok',
+      'Pembelian Pulsa',
+      'Pembelian Face Wash',
+      'Pembelian Headset',
+      'Pajak Penjualan & Admin Bank',
+      '__CUSTOM__'
+    ];
+
+    let CLEAN_HTML_TEMPLATE = '';
+    let transactions = [];
+    let currentType = 'Pemasukan';
+    let historyFilter = 'ALL';
+    // incomeScope: 'CURRENT' (auto-reset tgl 1 bulan berjalan WIB), 'ALL' (total semua bulan), atau 'YYYY-MM'
+    let incomeScope = 'CURRENT';
+
+    function fmtRp(n) {
+      const val = Math.round(Number(n) || 0);
+      const prefix = val < 0 ? '-Rp ' : 'Rp ';
+      return prefix + Math.abs(val).toLocaleString('id-ID');
+    }
+
+    function fmtMonthLabel(ym) {
+      if (!ym || ym.length < 7) return ym || '-';
+      const parts = ym.split('-');
+      const mIdx = Number(parts[1]) - 1;
+      return (MONTH_NAMES_ID[mIdx] || parts[1]) + ' ' + parts[0];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function getTodayWIB() {
+      const now = new Date();
+      const wib = new Date(now.getTime() + (now.getTimezoneOffset() * 60000) + (7 * 3600000));
+      return wib.toISOString().slice(0, 10);
+    }
+
+    function getCurrentMonthWIB() {
+      return getTodayWIB().slice(0, 7);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function loadTransactions() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(INITIAL_TRANSACTIONS));
+    }
+
+    function saveTransactions() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+      } catch (e) {
+        showToast('Memori lokal penuh — gunakan tombol Simpan HTML/JSON');
+      }
+    }
+
+    function getAvailableMonths() {
+      const set = new Set([getCurrentMonthWIB()]);
+      for (const t of transactions) {
+        if (t.tanggal && t.tanggal.length >= 7) {
+          set.add(t.tanggal.slice(0, 7));
+        }
+      }
+      return Array.from(set).sort().reverse();
+    }
+
+    function setIncomeScope(scope) {
+      incomeScope = scope;
+      renderAll();
+    }
+
+    // --- Kalkulasi Metrik (Akumulasi Saldo + Pemasukan Terfilter Per Bulan / Total) ---
+    function computeMetrics() {
+      const curMonth = getCurrentMonthWIB();
+      const activeMonthKey = incomeScope === 'CURRENT' ? curMonth : incomeScope;
+      const isAllTimeIncome = activeMonthKey === 'ALL';
+
+      // Akumulasi semua waktu (untuk Saldo BCA, SeaBank, Beban Total, Kas Bersih - TIDAK RESET)
+      let allIncome = 0, allWeb = 0, allWa = 0;
+      let totalExpItems = 0, totalFeeWeb = 0;
+      let totalBca = 0, totalSeaBank = 0, feeCount = 0;
+      let personalExp = 0;
+      const allDatesSet = new Set();
+      const dailyMap = {};
+      const catMap = {};
+      const monthlyIncomeMap = {};
+
+      // Pastikan bulan berjalan selalu ada di rekap bulanan (meskipun tgl 1 baru reset ke Rp 0)
+      monthlyIncomeMap[curMonth] = { month: curMonth, web: 0, wa: 0, total: 0, orders: 0, activeDays: new Set() };
+
+      // Metrik Pemasukan sesuai scope yang dipilih (Bulan Ini / Bulan Tertentu / Total Semua)
+      let scopedWeb = 0, scopedWa = 0, scopedOrders = 0;
+      const scopedDaysSet = new Set();
+
+      for (const t of transactions) {
+        const d = t.tanggal || '';
+        const ym = d.slice(0, 7);
+        if (d) allDatesSet.add(d);
+
+        if (!dailyMap[d]) {
+          dailyMap[d] = { date: d, income: 0, expense: 0, bca: 0, seabank: 0 };
+        }
+        if (ym && !monthlyIncomeMap[ym]) {
+          monthlyIncomeMap[ym] = { month: ym, web: 0, wa: 0, total: 0, orders: 0, activeDays: new Set() };
+        }
+
+        if (t.tipe === 'Pemasukan') {
+          const isWa = t.pos === 'Ebook - Via WhatsApp';
+          if (isWa) allWa += t.nominal;
+          else allWeb += t.nominal;
+          allIncome += t.nominal;
+          dailyMap[d].income += t.nominal;
+
+          if (ym) {
+            if (isWa) monthlyIncomeMap[ym].wa += t.nominal;
+            else monthlyIncomeMap[ym].web += t.nominal;
+            monthlyIncomeMap[ym].total += t.nominal;
+            monthlyIncomeMap[ym].orders += 1;
+            if (d) monthlyIncomeMap[ym].activeDays.add(d);
+          }
+
+          if (isAllTimeIncome || ym === activeMonthKey) {
+            if (isWa) scopedWa += t.nominal;
+            else scopedWeb += t.nominal;
+            scopedOrders += 1;
+            if (d) scopedDaysSet.add(d);
+          }
+        } else if (t.tipe === 'Pengeluaran') {
+          totalExpItems += t.nominal;
+          dailyMap[d].expense += t.nominal;
+          catMap[t.pos] = (catMap[t.pos] || 0) + t.nominal;
+          if (PERSONAL_CATS.has(t.pos)) personalExp += t.nominal;
+        }
+
+        if (t.feeWeb > 0) {
+          totalFeeWeb += t.feeWeb;
+          feeCount += 1;
+          dailyMap[d].expense += t.feeWeb;
+          catMap['Potongan Fee Web (5% + Rp5.000)'] = (catMap['Potongan Fee Web (5% + Rp5.000)'] || 0) + t.feeWeb;
+        }
+
+        totalSeaBank += t.seabank;
+        totalBca += t.bca;
+        dailyMap[d].seabank += t.seabank;
+        dailyMap[d].bca += t.bca;
+      }
+
+      const scopedIncome = scopedWeb + scopedWa;
+      const totalExpenseAll = totalExpItems + totalFeeWeb;
+      const totalNetCash = totalBca + totalSeaBank;
+      const sortedDates = Array.from(allDatesSet).sort();
+
+      // Hitung hari aktif untuk rata-rata harian pemasukan
+      const allActiveDaysCount = sortedDates.length || 0;
+      const scopedActiveDaysCount = isAllTimeIncome ? allActiveDaysCount : scopedDaysSet.size;
+      const scopedDailyAvg = scopedActiveDaysCount > 0 ? Math.round(scopedIncome / scopedActiveDaysCount) : 0;
+
+      const bizExpense = totalExpenseAll - personalExp;
+      const bizProfit = allIncome - bizExpense;
+
+      const categories = Object.keys(catMap)
+        .map(k => ({ name: k, total: catMap[k] }))
+        .sort((a, b) => b.total - a.total);
+
+      const monthlyList = Object.keys(monthlyIncomeMap).map(k => {
+        const obj = monthlyIncomeMap[k];
+        return {
+          month: obj.month,
+          web: obj.web,
+          wa: obj.wa,
+          total: obj.total,
+          orders: obj.orders,
+          activeDays: obj.activeDays.size
+        };
+      });
+
+      const dailySeries = sortedDates.map(d => dailyMap[d]);
+
+      return {
+        curMonth, activeMonthKey, isAllTimeIncome,
+        allIncome, allWeb, allWa,
+        scopedIncome, scopedWeb, scopedWa, scopedOrders,
+        scopedWebPct: scopedIncome > 0 ? ((scopedWeb / scopedIncome) * 100).toFixed(1) : '0.0',
+        scopedWaPct: scopedIncome > 0 ? ((scopedWa / scopedIncome) * 100).toFixed(1) : '0.0',
+        scopedActiveDaysCount, scopedDailyAvg,
+        totalExpenseAll, totalExpItems, totalFeeWeb, feeCount,
+        totalBca, totalSeaBank, totalNetCash,
+        netMarginPct: allIncome > 0 ? ((totalNetCash / allIncome) * 100).toFixed(1) : '0.0',
+        bizProfit,
+        bizMarginPct: allIncome > 0 ? ((bizProfit / allIncome) * 100).toFixed(1) : '0.0',
+        periodLabel: sortedDates.length > 0 ? (sortedDates[0] + ' s/d ' + sortedDates[sortedDates.length - 1]) : '-',
+        categories, monthlyList, dailySeries
+      };
+    }
+
+    function syncMonthDropdowns() {
+      const months = getAvailableMonths();
+      const curMonth = getCurrentMonthWIB();
+
+      // Dropdown Dashboard Pemasukan
+      const incSel = document.getElementById('incomeMonthSelect');
+      const optionsHtml =
+        '<option value="ALL">Total Semua Bulan</option>' +
+        months.map(ym =>
+          '<option value="' + ym + '">' + fmtMonthLabel(ym) + (ym === curMonth ? ' (Bulan Ini)' : '') + '</option>'
+        ).join('');
+      incSel.innerHTML = optionsHtml;
+      incSel.value = incomeScope === 'CURRENT' ? curMonth : incomeScope;
+
+      // Dropdown Riwayat Per Bulan
+      const histSel = document.getElementById('histMonthSelect');
+      const prevHistMonth = histSel.value;
+      histSel.innerHTML = months.map(ym =>
+        '<option value="' + ym + '">' + fmtMonthLabel(ym) + (ym === curMonth ? ' (Bulan Ini)' : '') + '</option>'
+      ).join('');
+      if (prevHistMonth && months.includes(prevHistMonth)) {
+        histSel.value = prevHistMonth;
+      } else {
+        histSel.value = curMonth;
+      }
+    }
+
+    // --- Render UI ---
+    function renderAll() {
+      syncMonthDropdowns();
+      const m = computeMetrics();
+
+      // Status tombol scope pemasukan
+      const isCurSelected = incomeScope === 'CURRENT' || incomeScope === m.curMonth;
+      document.getElementById('btnIncCurrent').classList.toggle('active', isCurSelected);
+      document.getElementById('btnIncAll').classList.toggle('active', m.isAllTimeIncome);
+
+      document.getElementById('periodLabel').textContent = 'Data: ' + m.periodLabel;
+
+      if (m.isAllTimeIncome) {
+        document.getElementById('heroIncomeTitle').textContent = 'Total Pemasukan Kotor (Semua Bulan)';
+        document.getElementById('autoResetBadge').textContent = 'Akumulasi Total';
+        document.getElementById('valTxCount').textContent = m.scopedOrders + ' order total';
+        document.getElementById('companionLabel').textContent = 'Bulan Ini (' + fmtMonthLabel(m.curMonth) + ')';
+        const curObj = m.monthlyList.find(x => x.month === m.curMonth);
+        document.getElementById('companionVal').textContent = fmtRp(curObj ? curObj.total : 0);
+        document.getElementById('lblDailyAvg').textContent = 'Rata-Rata / Hari (Total)';
+        document.getElementById('sourceScopeLabel').textContent = 'Sumber Pemasukan: Total Semua Bulan';
+      } else {
+        const mLabel = fmtMonthLabel(m.activeMonthKey);
+        document.getElementById('heroIncomeTitle').textContent = 'Pemasukan • ' + mLabel;
+        document.getElementById('autoResetBadge').textContent = m.activeMonthKey === m.curMonth ? 'Auto-Reset Tgl 1' : 'Arsip Bulan';
+        document.getElementById('valTxCount').textContent = m.scopedOrders + ' order bulan ini';
+        document.getElementById('companionLabel').textContent = 'Total Semua Bulan (All-Time)';
+        document.getElementById('companionVal').textContent = fmtRp(m.allIncome);
+        document.getElementById('lblDailyAvg').textContent = 'Rata-Rata / Hari (' + mLabel.split(' ')[0] + ')';
+        document.getElementById('sourceScopeLabel').textContent = 'Sumber Pemasukan: ' + mLabel;
+      }
+
+      document.getElementById('valIncome').textContent = fmtRp(m.scopedIncome);
+      document.getElementById('valMarginBadge').textContent = 'Margin Kas Total ' + m.netMarginPct + '%';
+
+      document.getElementById('valDailyAvg').textContent = fmtRp(m.scopedDailyAvg);
+      document.getElementById('valActiveDays').textContent = m.scopedActiveDaysCount + ' hari aktif';
+
+      document.getElementById('valExpense').textContent = fmtRp(m.totalExpenseAll);
+      document.getElementById('valFeeSub').textContent = 'Fee Web: ' + fmtRp(m.totalFeeWeb) + ' (' + m.feeCount + 'x)';
+
+      document.getElementById('valBca').textContent = fmtRp(m.totalBca);
+      document.getElementById('valSeaBank').textContent = fmtRp(m.totalSeaBank);
+      document.getElementById('valNetCash').textContent = fmtRp(m.totalNetCash);
+
+      const bcaStatus = document.getElementById('valBcaStatus');
+      const alertBox = document.getElementById('bcaAlert');
+      if (m.totalBca < SAFE_BCA_LIMIT) {
+        const kurang = SAFE_BCA_LIMIT - m.totalBca;
+        bcaStatus.innerHTML = '<span class="text-amber">Kurang ' + fmtRp(kurang) + ' dari Rp500rb</span>';
+        alertBox.style.display = 'block';
+        alertBox.innerHTML = '<strong>Peringatan Kas BCA:</strong> Saldo operasional BCA kurang <strong>' +
+          fmtRp(kurang) + '</strong> dari cadangan aman Rp 500.000. Prioritaskan closing WhatsApp &amp; kumpulkan penarikan Web.';
+      } else {
+        const surplus = m.totalBca - SAFE_BCA_LIMIT;
+        bcaStatus.innerHTML = '<span class="text-green">Aman (+' + fmtRp(surplus) + ' di atas Rp500rb)</span>';
+        alertBox.style.display = 'none';
+      }
+
+      document.getElementById('valWebLabel').textContent = fmtRp(m.scopedWeb) + ' (' + m.scopedWebPct + '%)';
+      document.getElementById('valWaLabel').textContent = fmtRp(m.scopedWa) + ' (' + m.scopedWaPct + '%)';
+      document.getElementById('barWeb').style.width = m.scopedWebPct + '%';
+      document.getElementById('barWa').style.width = m.scopedWaPct + '%';
+      document.getElementById('valBizProfit').textContent = fmtRp(m.bizProfit) + ' (' + m.bizMarginPct + '%)';
+
+      // Render Rekap Pemasukan Per Bulan & Total
+      renderMonthlyRecap(m);
+
+      // Rincian Kategori Pengeluaran
+      document.getElementById('valCatCount').textContent = m.categories.length + ' pos';
+      const topBox = document.getElementById('topCategories');
+      if (m.categories.length === 0) {
+        topBox.innerHTML = '<div class="subtitle">Belum ada pengeluaran.</div>';
+      } else {
+        topBox.innerHTML = m.categories.map(c => {
+          const pct = m.totalExpenseAll > 0 ? ((c.total / m.totalExpenseAll) * 100).toFixed(1) : '0.0';
+          return '<div class="preview-row" style="padding:6px 0; border-bottom:1px solid #1e293b;">' +
+            '<span>' + escapeHtml(c.name) + '</span>' +
+            '<strong style="white-space:nowrap;">' + fmtRp(c.total) + ' <span class="subtitle">(' + pct + '%)</span></strong>' +
+            '</div>';
+        }).join('');
+      }
+
+      renderDailyChart(m.dailySeries);
+      renderHistory();
+    }
+
+    function renderMonthlyRecap(m) {
+      const sortMode = document.getElementById('monthRecapSort').value || 'DATE_DESC';
+      const list = m.monthlyList.slice();
+      if (sortMode === 'DATE_DESC') {
+        list.sort((a, b) => b.month.localeCompare(a.month));
+      } else if (sortMode === 'DATE_ASC') {
+        list.sort((a, b) => a.month.localeCompare(b.month));
+      } else if (sortMode === 'REV_DESC') {
+        list.sort((a, b) => b.total - a.total || b.month.localeCompare(a.month));
+      }
+
+      const totalOrdersAll = list.reduce((acc, x) => acc + x.orders, 0);
+
+      let html = list.map(item => {
+        const isSelected = !m.isAllTimeIncome && m.activeMonthKey === item.month;
+        const isCur = item.month === m.curMonth;
+        return '<div class="month-row' + (isSelected ? ' selected-month' : '') + '" onclick="setIncomeScope(\'' + item.month + '\')">' +
+          '<div>' +
+            '<div class="month-name">' + fmtMonthLabel(item.month) + (isCur ? ' <span class="badge badge-blue" style="font-size:9px; padding:2px 6px;">Bulan Ini</span>' : '') + '</div>' +
+            '<div class="month-sub">Web ' + fmtRp(item.web) + ' • WA ' + fmtRp(item.wa) + ' (' + item.orders + ' order)</div>' +
+          '</div>' +
+          '<div class="month-val">' + fmtRp(item.total) + '</div>' +
+        '</div>';
+      }).join('');
+
+      html +=
+        '<div class="month-row total-row' + (m.isAllTimeIncome ? ' selected-month' : '') + '" onclick="setIncomeScope(\'ALL\')">' +
+          '<div>' +
+            '<div class="month-name">TOTAL SEMUA BULAN</div>' +
+            '<div class="month-sub">Web ' + fmtRp(m.allWeb) + ' • WA ' + fmtRp(m.allWa) + ' (' + totalOrdersAll + ' order)</div>' +
+          '</div>' +
+          '<div class="month-val" style="color:var(--blue);">' + fmtRp(m.allIncome) + '</div>' +
+        '</div>';
+
+      document.getElementById('monthlyRecapList').innerHTML = html;
+    }
+
+    function renderDailyChart(series) {
+      const wrap = document.getElementById('dailyChartWrap');
+      if (!series.length) {
+        wrap.innerHTML = '<div class="subtitle">Belum ada data harian.</div>';
+        return;
+      }
+      const maxVal = Math.max(100000, ...series.map(d => Math.max(d.income, d.expense)));
+      const barGroupW = 34;
+      const svgW = Math.max(320, series.length * barGroupW + 16);
+      const svgH = 148;
+      const plotH = 108;
+
+      let bars = '';
+      series.forEach((d, idx) => {
+        const x = 10 + idx * barGroupW;
+        const hIn = Math.round((d.income / maxVal) * plotH);
+        const hEx = Math.round((d.expense / maxVal) * plotH);
+        const label = d.date.slice(8, 10) + '/' + d.date.slice(5, 7);
+        bars +=
+          '<g style="cursor:pointer;" onclick="selectChartDay(' + idx + ')">' +
+            '<rect x="' + x + '" y="4" width="' + (barGroupW - 4) + '" height="' + (plotH + 28) + '" fill="transparent" />' +
+            '<rect x="' + (x + 2) + '" y="' + (plotH + 10 - hIn) + '" width="11" height="' + Math.max(2, hIn) + '" rx="3" fill="#22c55e" />' +
+            '<rect x="' + (x + 15) + '" y="' + (plotH + 10 - hEx) + '" width="11" height="' + Math.max(2, hEx) + '" rx="3" fill="#f87171" />' +
+            '<text x="' + (x + 14) + '" y="' + (plotH + 26) + '" text-anchor="middle" font-size="9" fill="#94a3b8">' + label + '</text>' +
+          '</g>';
+      });
+
+      window.__chartSeries = series;
+      wrap.innerHTML = '<svg width="' + svgW + '" height="' + svgH + '" viewBox="0 0 ' + svgW + ' ' + svgH + '">' +
+        '<line x1="6" y1="' + (plotH + 10) + '" x2="' + (svgW - 6) + '" y2="' + (plotH + 10) + '" stroke="#243352" stroke-width="1" />' +
+        bars + '</svg>';
+      wrap.scrollLeft = wrap.scrollWidth;
+    }
+
+    function selectChartDay(idx) {
+      const d = (window.__chartSeries || [])[idx];
+      if (!d) return;
+      document.getElementById('chartTip').innerHTML =
+        '<strong>' + d.date + '</strong>' +
+        '<span class="text-green">Masuk: ' + fmtRp(d.income) + '</span>' +
+        '<span class="text-red">Beban: ' + fmtRp(d.expense) + '</span>' +
+        '<button type="button" class="mini-tab" style="padding:3px 7px; font-size:10px;" onclick="openDateInHistory(\'' + d.date + '\')">Lihat Detail</button>';
+    }
+
+    function openDateInHistory(dateStr) {
+      document.getElementById('histDateMode').value = 'SINGLE';
+      onHistDateModeChange();
+      document.getElementById('histSingleDate').value = dateStr;
+      setHistoryFilter('ALL');
+      switchTab('history');
+    }
+
+    // --- Riwayat: Sortir & Filter Tanggal Pemasukan & Pengeluaran ---
+    function onHistDateModeChange() {
+      const mode = document.getElementById('histDateMode').value;
+      document.getElementById('histSingleWrap').style.display = mode === 'SINGLE' ? 'block' : 'none';
+      document.getElementById('histRangeWrap').style.display = mode === 'RANGE' ? 'grid' : 'none';
+      document.getElementById('histMonthWrap').style.display = mode === 'MONTH' ? 'block' : 'none';
+
+      if (mode === 'SINGLE' && !document.getElementById('histSingleDate').value) {
+        document.getElementById('histSingleDate').value = getTodayWIB();
+      }
+      if (mode === 'RANGE') {
+        if (!document.getElementById('histFromDate').value) {
+          document.getElementById('histFromDate').value = getCurrentMonthWIB() + '-01';
+        }
+        if (!document.getElementById('histToDate').value) {
+          document.getElementById('histToDate').value = getTodayWIB();
+        }
+      }
+      renderHistory();
+    }
+
+    function resetHistoryFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('histDateMode').value = 'ALL';
+      document.getElementById('histSortOrder').value = 'DATE_DESC';
+      document.getElementById('histSingleDate').value = '';
+      document.getElementById('histFromDate').value = '';
+      document.getElementById('histToDate').value = '';
+      historyFilter = 'ALL';
+      document.querySelectorAll('#view-history .chip').forEach(c => {
+        c.classList.toggle('active-chip', c.dataset.filter === 'ALL');
+      });
+      onHistDateModeChange();
+    }
+
+    function renderHistory() {
+      const box = document.getElementById('historyList');
+      const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const dateMode = document.getElementById('histDateMode').value || 'ALL';
+      const sortOrder = document.getElementById('histSortOrder').value || 'DATE_DESC';
+      const singleDate = document.getElementById('histSingleDate').value || '';
+      const fromDate = document.getElementById('histFromDate').value || '';
+      const toDate = document.getElementById('histToDate').value || '';
+      const selMonth = document.getElementById('histMonthSelect').value || '';
+
+      let filtered = transactions.filter(t => {
+        if (historyFilter !== 'ALL' && t.tipe !== historyFilter) return false;
+
+        if (dateMode === 'SINGLE' && singleDate) {
+          if (t.tanggal !== singleDate) return false;
+        } else if (dateMode === 'RANGE') {
+          if (fromDate && t.tanggal < fromDate) return false;
+          if (toDate && t.tanggal > toDate) return false;
+        } else if (dateMode === 'MONTH' && selMonth) {
+          if (!t.tanggal || t.tanggal.slice(0, 7) !== selMonth) return false;
+        }
+
+        if (q) {
+          const hay = (t.tanggal + ' ' + t.pos + ' ' + t.deskripsi + ' ' + t.nominal + ' ' + t.catatan).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      // Urutkan hasil
+      filtered.sort((a, b) => {
+        if (sortOrder === 'DATE_DESC') {
+          return b.tanggal.localeCompare(a.tanggal) || (b.id - a.id);
+        }
+        if (sortOrder === 'DATE_ASC') {
+          return a.tanggal.localeCompare(b.tanggal) || (a.id - b.id);
+        }
+        if (sortOrder === 'AMT_DESC') {
+          return (b.nominal - a.nominal) || b.tanggal.localeCompare(a.tanggal);
+        }
+        if (sortOrder === 'AMT_ASC') {
+          return (a.nominal - b.nominal) || b.tanggal.localeCompare(a.tanggal);
+        }
+        return 0;
+      });
+
+      // Hitung ringkasan live untuk hasil sortir
+      let sumIn = 0, sumOut = 0;
+      for (const t of filtered) {
+        if (t.tipe === 'Pemasukan') {
+          sumIn += t.nominal;
+          if (t.feeWeb > 0) sumOut += t.feeWeb;
+        } else if (t.tipe === 'Pengeluaran') {
+          sumOut += t.nominal;
+        }
+      }
+      document.getElementById('fsumIn').textContent = fmtRp(sumIn);
+      document.getElementById('fsumOut').textContent = fmtRp(sumOut);
+      document.getElementById('fsumCount').textContent = filtered.length + ' item';
+
+      if (filtered.length === 0) {
+        box.innerHTML = '<div class="subtitle" style="text-align:center; padding:16px 0;">Tidak ada transaksi pada filter tanggal ini.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(t => {
+        const isIn = t.tipe === 'Pemasukan';
+        const isOut = t.tipe === 'Pengeluaran';
+        const cls = isIn ? 'text-green' : (isOut ? 'text-red' : 'text-blue');
+        const sign = isIn ? '+' : (isOut ? '-' : '');
+        const detailLine = isIn
+          ? 'BCA ' + fmtRp(t.bca) + ' • SB +' + fmtRp(t.seabank) + (t.feeWeb > 0 ? ' • Fee -' + fmtRp(t.feeWeb) : '')
+          : t.kanal;
+        return '<div class="tx-item">' +
+          '<div>' +
+            '<div class="tx-title">' + escapeHtml(t.pos) + '</div>' +
+            '<div class="tx-meta">' + t.tanggal + ' • ' + escapeHtml(t.deskripsi) + '</div>' +
+          '</div>' +
+          '<div class="tx-right">' +
+            '<div class="tx-amt ' + cls + '">' + sign + fmtRp(t.nominal) + '</div>' +
+            '<div class="tx-sub">' + detailLine + '</div>' +
+            '<button class="del-btn" onclick="deleteTransaction(' + t.id + ')">Hapus</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function setHistoryFilter(f) {
+      historyFilter = f;
+      document.querySelectorAll('#view-history .chip').forEach(c => {
+        c.classList.toggle('active-chip', c.dataset.filter === f);
+      });
+      renderHistory();
+    }
+
+    // --- Form Input & Live Split Preview ---
+    function getExpenseCategoriesList() {
+      const set = new Set(DEFAULT_EXPENSE_CATS.filter(c => c !== '__CUSTOM__'));
+      transactions.forEach(t => {
+        if (t.tipe === 'Pengeluaran' && t.pos) set.add(t.pos);
+      });
+      return Array.from(set).concat(['__CUSTOM__']);
+    }
+
+    function setType(t) {
+      currentType = t;
+      document.querySelectorAll('.seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.type === t);
+      });
+
+      const sel = document.getElementById('inKategori');
+      const lbl = document.getElementById('lblKategori');
+      const chips = document.getElementById('quickChips');
+      document.getElementById('customCatWrap').style.display = 'none';
+
+      if (t === 'Pemasukan') {
+        lbl.textContent = 'Kanal Penjualan';
+        sel.innerHTML =
+          '<option value="Ebook - Via Website">Ebook - Via Website (Fee 5% + Rp5rb)</option>' +
+          '<option value="Ebook - Via WhatsApp">Ebook - Via WhatsApp (Bebas Fee)</option>';
+        chips.innerHTML = [50000, 75000, 100000, 150000].map(v =>
+          '<button type="button" class="chip" onclick="setNominal(' + v + ')">' + (v/1000) + ' rb</button>'
+        ).join('');
+      } else if (t === 'Pengeluaran') {
+        lbl.textContent = 'Pos / Alokasi Pengeluaran';
+        sel.innerHTML = getExpenseCategoriesList().map(c =>
+          c === '__CUSTOM__'
+            ? '<option value="__CUSTOM__">+ Tulis Kategori Baru...</option>'
+            : '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'
+        ).join('');
+        chips.innerHTML = [25000, 50000, 100000, 200000].map(v =>
+          '<button type="button" class="chip" onclick="setNominal(' + v + ')">' + (v/1000) + ' rb</button>'
+        ).join('');
+      } else {
+        lbl.textContent = 'Tujuan Tabungan';
+        sel.innerHTML = '<option value="Tabungan Manual SeaBank">Transfer BCA ke SeaBank</option>';
+        chips.innerHTML = [50000, 100000, 200000, 500000].map(v =>
+          '<button type="button" class="chip" onclick="setNominal(' + v + ')">' + (v/1000) + ' rb</button>'
+        ).join('');
+      }
+      updatePreview();
+    }
+
+    function onCategoryChange() {
+      const val = document.getElementById('inKategori').value;
+      document.getElementById('customCatWrap').style.display = val === '__CUSTOM__' ? 'block' : 'none';
+      updatePreview();
+    }
+
+    function setNominal(val) {
+      document.getElementById('inNominal').value = val;
+      updatePreview();
+    }
+
+    function updatePreview() {
+      const nom = Math.round(Number(document.getElementById('inNominal').value) || 0);
+      const cat = document.getElementById('inKategori').value;
+      const box = document.getElementById('splitPreview');
+
+      if (currentType === 'Pemasukan') {
+        const sb = Math.round(nom * 0.20);
+        const fee = (cat === 'Ebook - Via Website' && nom > 0) ? (Math.round(nom * 0.05) + 5000) : 0;
+        const bca = Math.round(nom * 0.80) - fee;
+        box.innerHTML =
+          '<div class="preview-row"><span>Auto-Save SeaBank (20%)</span><strong class="text-blue">+' + fmtRp(sb) + '</strong></div>' +
+          '<div class="preview-row"><span>Potongan Fee Web</span><strong class="text-amber">-' + fmtRp(fee) + '</strong></div>' +
+          '<div class="preview-row"><span>Masuk Bersih BCA</span><strong class="text-green">+' + fmtRp(bca) + '</strong></div>';
+      } else if (currentType === 'Pengeluaran') {
+        box.innerHTML =
+          '<div class="preview-row"><span>Potong Saldo Operasional BCA</span><strong class="text-red">-' + fmtRp(nom) + '</strong></div>' +
+          '<div class="preview-row"><span>Tabungan SeaBank</span><span class="subtitle">Tetap utuh</span></div>';
+      } else {
+        box.innerHTML =
+          '<div class="preview-row"><span>Keluar dari BCA</span><strong class="text-red">-' + fmtRp(nom) + '</strong></div>' +
+          '<div class="preview-row"><span>Masuk ke SeaBank</span><strong class="text-blue">+' + fmtRp(nom) + '</strong></div>';
+      }
+    }
+
+    function addTransaction() {
+      const tanggal = document.getElementById('inTanggal').value;
+      let pos = document.getElementById('inKategori').value;
+      if (pos === '__CUSTOM__') {
+        pos = document.getElementById('inCustomCat').value.trim();
+      }
+      const nom = Math.round(Number(document.getElementById('inNominal').value) || 0);
+      let deskripsi = document.getElementById('inDeskripsi').value.trim();
+
+      if (!tanggal || !pos || nom <= 0) {
+        showToast('Lengkapi tanggal, kategori, dan nominal');
+        return;
+      }
+
+      let seabank = 0, feeWeb = 0, bca = 0, kanal = 'BCA', catatan = '';
+      if (currentType === 'Pemasukan') {
+        seabank = Math.round(nom * 0.20);
+        if (pos === 'Ebook - Via Website') {
+          feeWeb = Math.round(nom * 0.05) + 5000;
+          bca = Math.round(nom * 0.80) - feeWeb;
+          deskripsi = deskripsi || 'Penjualan Ebook dari Website';
+          kanal = 'Website -> BCA';
+          catatan = 'Auto 20% SeaBank & Fee Web 5%+Rp5.000';
+        } else {
+          feeWeb = 0;
+          bca = Math.round(nom * 0.80);
+          deskripsi = deskripsi || 'Penjualan Ebook dari WhatsApp';
+          kanal = 'WhatsApp -> BCA';
+          catatan = 'Auto 20% SeaBank, Bebas Fee Web';
+        }
+      } else if (currentType === 'Pengeluaran') {
+        bca = -nom;
+        deskripsi = deskripsi || pos;
+        kanal = 'BCA';
+        catatan = 'Pengeluaran via Megamind Finance';
+      } else {
+        seabank = nom;
+        bca = -nom;
+        deskripsi = deskripsi || 'Transfer Tabungan ke SeaBank';
+        kanal = 'BCA -> SeaBank';
+        catatan = 'Tabungan manual ke SeaBank';
+      }
+
+      const nextId = transactions.reduce((mx, t) => Math.max(mx, Number(t.id) || 0), 0) + 1;
+      transactions.push({
+        id: nextId,
+        tanggal,
+        tipe: currentType,
+        pos,
+        deskripsi,
+        kanal,
+        nominal: nom,
+        seabank,
+        feeWeb,
+        bca,
+        catatan
+      });
+
+      saveTransactions();
+      document.getElementById('inNominal').value = '';
+      document.getElementById('inDeskripsi').value = '';
+      document.getElementById('inCustomCat').value = '';
+      updatePreview();
+      renderAll();
+      switchTab('dashboard');
+      showToast('Transaksi #' + nextId + ' tersimpan!');
+    }
+
+    function deleteTransaction(id) {
+      const tx = transactions.find(t => t.id === id);
+      if (!tx) return;
+      if (!confirm('Hapus transaksi "' + tx.pos + '" sebesar ' + fmtRp(tx.nominal) + ' (' + tx.tanggal + ')?')) return;
+      transactions = transactions.filter(t => t.id !== id);
+      saveTransactions();
+      renderAll();
+      showToast('Transaksi dihapus');
+    }
+
+    // --- Backup, Restore, Export CSV & Self-Saving HTML ---
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadSelfHtml() {
+      if (!CLEAN_HTML_TEMPLATE) {
+        showToast('Template HTML belum siap');
+        return;
+      }
+      const startMark = '/*' + '__DATA_START__' + '*/';
+      const endMark = '/*' + '__DATA_END__' + '*/';
+      const sIdx = CLEAN_HTML_TEMPLATE.indexOf(startMark);
+      const eIdx = CLEAN_HTML_TEMPLATE.indexOf(endMark);
+      if (sIdx === -1 || eIdx === -1) {
+        showToast('Gagal membuat file HTML — gunakan Backup JSON');
+        return;
+      }
+      const safeJson = JSON.stringify(transactions).replace(/<\//g, '<\\/');
+      const updatedHtml = CLEAN_HTML_TEMPLATE.slice(0, sIdx + startMark.length) + safeJson + CLEAN_HTML_TEMPLATE.slice(eIdx);
+      triggerDownload('index.html', updatedHtml, 'text/html;charset=utf-8');
+      showToast('File HTML terbaru berhasil diunduh!');
+    }
+
+    function exportCSV() {
+      const headers = ['No', 'Tanggal', 'Tipe', 'Pos / Alokasi Spesifik', 'Deskripsi', 'Kanal', 'Nominal Kotor', 'Potongan SeaBank', 'Fee Web', 'Mutasi Bersih BCA', 'Catatan'];
+      const rows = transactions.map((t, idx) => [
+        idx + 1,
+        t.tanggal,
+        t.tipe,
+        '"' + String(t.pos || '').replace(/"/g, '""') + '"',
+        '"' + String(t.deskripsi || '').replace(/"/g, '""') + '"',
+        '"' + String(t.kanal || '').replace(/"/g, '""') + '"',
+        t.nominal,
+        t.seabank,
+        t.feeWeb,
+        t.bca,
+        '"' + String(t.catatan || '').replace(/"/g, '""') + '"'
+      ].join(','));
+      const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
+      triggerDownload('Pencatatan_Keuangan_Megamind_' + getTodayWIB() + '.csv', csv, 'text/csv;charset=utf-8');
+      showToast('File CSV (bisa dibuka di Excel) diunduh!');
+    }
+
+    function exportJSON() {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), transactions }, null, 2);
+      triggerDownload('Backup_Megamind_Finance_' + getTodayWIB() + '.json', payload, 'application/json');
+      showToast('Backup JSON berhasil diunduh!');
+    }
+
+    function importJSON(evt) {
+      const file = evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const list = Array.isArray(parsed) ? parsed : parsed.transactions;
+          if (!Array.isArray(list) || list.length === 0) throw new Error('Format tidak valid');
+          transactions = list;
+          saveTransactions();
+          renderAll();
+          switchTab('dashboard');
+          showToast('Restore berhasil: ' + list.length + ' transaksi dimuat!');
+        } catch (err) {
+          showToast('File backup tidak valid');
+        }
+        evt.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToExcelData() {
+      if (!confirm('Kembalikan seluruh data ke posisi Excel 27 November 2026 (72 transaksi)? Transaksi yang baru dicatat di browser ini akan terhapus.')) return;
+      transactions = JSON.parse(JSON.stringify(INITIAL_TRANSACTIONS));
+      saveTransactions();
+      renderAll();
+      switchTab('dashboard');
+      showToast('Data dikembalikan ke posisi 27 Nov 2026');
+    }
+
+    // --- PIN Opsional ---
+    function savePinSetting() {
+      const p = document.getElementById('setPinInput').value.trim();
+      try {
+        if (!p) {
+          localStorage.removeItem(PIN_KEY);
+          showToast('Kunci PIN dimatikan');
+        } else {
+          localStorage.setItem(PIN_KEY, p);
+          showToast('PIN berhasil diaktifkan');
+        }
+      } catch (e) {
+        showToast('Gagal menyimpan PIN');
+      }
+    }
+
+    function checkPinUnlock() {
+      const savedPin = localStorage.getItem(PIN_KEY) || '';
+      const entered = document.getElementById('pinUnlockInput').value.trim();
+      if (entered === savedPin) {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('pinError').textContent = '';
+      } else {
+        document.getElementById('pinError').textContent = 'PIN salah, coba lagi.';
+      }
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.getElementById('view-' + name).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // --- Boot ---
+    function initApp() {
+      if (window.__megamindInitialized) return;
+      window.__megamindInitialized = true;
+      CLEAN_HTML_TEMPLATE = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+      transactions = loadTransactions();
+      document.getElementById('inTanggal').value = getTodayWIB();
+      setType('Pemasukan');
+      renderAll();
+
+      try {
+        const savedPin = localStorage.getItem(PIN_KEY);
+        if (savedPin) {
+          document.getElementById('setPinInput').value = savedPin;
+          document.getElementById('lockScreen').style.display = 'flex';
+        }
+      } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
