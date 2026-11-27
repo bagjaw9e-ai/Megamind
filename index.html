@@ -429,6 +429,75 @@
     .fsum-lbl { font-size: 10px; color: var(--muted); font-weight: 700; }
     .fsum-val { font-size: 13px; font-weight: 800; margin-top: 2px; }
 
+
+    /* Day Group Separator (Garis Horizontal Tebal Antar Hari) */
+    .day-divider {
+      height: 5px;
+      background: linear-gradient(90deg, #38bdf8 0%, #334155 55%, #1e293b 100%);
+      border-radius: 999px;
+      margin: 18px 0 12px;
+      border: none;
+    }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #0d1526;
+      border: 1px solid #2a3c5f;
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .day-date {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+    .day-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .day-pill {
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .day-pill-in { background: var(--green-soft); color: var(--green); }
+    .day-pill-out { background: var(--red-soft); color: var(--red); }
+    .day-pill-sb { background: var(--blue-soft); color: var(--blue); }
+    .tag-auto {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .tag-manual {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--green-soft);
+      color: var(--green);
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+    .fsum-sub { font-size: 9px; color: var(--muted); margin-top: 2px; }
+
     /* Transaction List */
     .search-box {
       width: 100%;
@@ -805,16 +874,19 @@
         <!-- Ringkasan Live Hasil Sortir -->
         <div class="filter-summary">
           <div>
-            <div class="fsum-lbl">Masuk (Filter)</div>
+            <div id="fsumLbl1" class="fsum-lbl">Masuk (Filter)</div>
             <div id="fsumIn" class="fsum-val text-green">Rp 0</div>
+            <div id="fsumSub1" class="fsum-sub"></div>
           </div>
           <div>
-            <div class="fsum-lbl">Keluar + Fee</div>
+            <div id="fsumLbl2" class="fsum-lbl">Keluar + Fee</div>
             <div id="fsumOut" class="fsum-val text-red">Rp 0</div>
+            <div id="fsumSub2" class="fsum-sub"></div>
           </div>
           <div>
-            <div class="fsum-lbl">Transaksi</div>
+            <div id="fsumLbl3" class="fsum-lbl">Transaksi</div>
             <div id="fsumCount" class="fsum-val text-blue">0</div>
+            <div id="fsumSub3" class="fsum-sub"></div>
           </div>
         </div>
 
@@ -847,7 +919,7 @@
 
       <div class="card">
         <div class="label" style="margin-bottom:8px;">Reset Data</div>
-        <div class="subtitle" style="margin-bottom:10px;">Mengembalikan buku kas persis ke posisi Excel tanggal 27 November 2026 (72 transaksi, Omzet Rp4.600.000).</div>
+        <div class="subtitle" style="margin-bottom:10px;">Mengembalikan buku kas persis ke posisi Excel tanggal 27 November 2026 (74 transaksi, Omzet Rp4.675.000).</div>
         <button class="btn btn-danger" onclick="resetToExcelData()">Reset ke Data Excel 27 Nov 2026</button>
       </div>
     </section>
@@ -865,9 +937,9 @@
 
   <script>
     // =========================================================================
-    // DATA EXCEL TERINTEGRASI (8 - 27 NOVEMBER 2026 | 72 TRANSAKSI)
+    // DATA EXCEL TERINTEGRASI (8 - 27 NOVEMBER 2026 | 74 TRANSAKSI)
     // =========================================================================
-    const INITIAL_TRANSACTIONS = /*__DATA_START__*/[{"id": 1, "tanggal": "2026-11-08", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 575000, "seabank": 0, "feeWeb": 0, "bca": 575000, "catatan": "Sumber pendapatan Ebook (Web)"}, {"id": 2, "tanggal": "2026-11-08", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 125000, "seabank": 0, "feeWeb": 0, "bca": 125000, "catatan": "Sumber pendapatan Ebook (WA)"}, {"id": 3, "tanggal": "2026-11-08", "tipe": "Pengeluaran", "pos": "Pengeluaran Harian 8 Nov", "deskripsi": "Pengeluaran Harian 8 November", "kanal": "BCA", "nominal": 40000, "seabank": 0, "feeWeb": 0, "bca": -40000, "catatan": "Operasional / Umum (8 Nov)"}, {"id": 4, "tanggal": "2026-11-09", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 0, "feeWeb": 0, "bca": 75000, "catatan": "Sumber pendapatan Ebook (Web)"}, {"id": 5, "tanggal": "2026-11-09", "tipe": "Pengeluaran", "pos": "Pembelian Pulsa", "deskripsi": "Pembelian Pulsa & Kuota", "kanal": "BCA", "nominal": 22000, "seabank": 0, "feeWeb": 0, "bca": -22000, "catatan": "Utilitas komunikasi harian"}, {"id": 6, "tanggal": "2026-11-09", "tipe": "Pengeluaran", "pos": "Pajak Penjualan & Admin Bank", "deskripsi": "Potongan Pajak Penjualan & Biaya Admin Bank", "kanal": "BCA", "nominal": 39000, "seabank": 0, "feeWeb": 0, "bca": -39000, "catatan": "Rekonsiliasi potongan WD web & admin BCA"}, {"id": 7, "tanggal": "2026-11-09", "tipe": "Pengeluaran", "pos": "Uang Mamah & Beli Parfum", "deskripsi": "Uang untuk Mamah & Pembelian Parfum", "kanal": "BCA", "nominal": 200000, "seabank": 0, "feeWeb": 0, "bca": -200000, "catatan": "Keluarga & kebutuhan pribadi"}, {"id": 8, "tanggal": "2026-11-10", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 0, "feeWeb": 0, "bca": 75000, "catatan": "Sumber pendapatan Ebook (Web)"}, {"id": 9, "tanggal": "2026-11-10", "tipe": "Pengeluaran", "pos": "Biaya Langganan / Tools AI", "deskripsi": "Biaya Langganan / Tools AI", "kanal": "BCA", "nominal": 390000, "seabank": 0, "feeWeb": 0, "bca": -390000, "catatan": "Investasi tools AI produksi konten"}, {"id": 10, "tanggal": "2026-11-10", "tipe": "Pengeluaran", "pos": "Biaya Iklan (Ads)", "deskripsi": "Biaya Iklan (Ads) - 10 Nov", "kanal": "BCA", "nominal": 50000, "seabank": 0, "feeWeb": 0, "bca": -50000, "catatan": "Promosi & pemasaran konten/ebook"}, {"id": 11, "tanggal": "2026-11-10", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 75000, "seabank": 0, "feeWeb": 0, "bca": 75000, "catatan": "Sumber pendapatan Ebook (WA)"}, {"id": 12, "tanggal": "2026-11-10", "tipe": "Tabungan", "pos": "Tabungan - SeaBank", "deskripsi": "Alokasi Tabungan Awal dari BCA ke SeaBank", "kanal": "BCA -> SeaBank", "nominal": 37000, "seabank": 37000, "feeWeb": 0, "bca": -37000, "catatan": "Alokasi manual sebelum aturan otomatis 20% aktif"}, {"id": 13, "tanggal": "2026-11-10", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 14, "tanggal": "2026-11-11", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 125000, "seabank": 25000, "feeWeb": 0, "bca": 100000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 15, "tanggal": "2026-11-11", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 16, "tanggal": "2026-11-11", "tipe": "Pengeluaran", "pos": "Pembuatan / Langganan Landing Page", "deskripsi": "Biaya Pembuatan / Langganan Landing Page", "kanal": "BCA", "nominal": 139000, "seabank": 0, "feeWeb": 0, "bca": -139000, "catatan": "Infrastruktur website & konversi penjualan ebook"}, {"id": 17, "tanggal": "2026-11-11", "tipe": "Pengeluaran", "pos": "Biaya Iklan (Ads)", "deskripsi": "Biaya Iklan (Ads) - 11 Nov", "kanal": "BCA", "nominal": 20000, "seabank": 0, "feeWeb": 0, "bca": -20000, "catatan": "Tambahan biaya promosi & iklan harian"}, {"id": 18, "tanggal": "2026-11-13", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 225000, "seabank": 45000, "feeWeb": 0, "bca": 180000, "catatan": "Penjualan 3 eks ebook via website (Auto 20% SeaBank)"}, {"id": 19, "tanggal": "2026-11-13", "tipe": "Pengeluaran", "pos": "Pembelian Rokok", "deskripsi": "Pembelian Rokok Eceran", "kanal": "BCA", "nominal": 20000, "seabank": 0, "feeWeb": 0, "bca": -20000, "catatan": "Konsumsi pribadi harian (13 Nov)"}, {"id": 20, "tanggal": "2026-11-13", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website (Auto 20% SeaBank)"}, {"id": 21, "tanggal": "2026-11-13", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 200000, "seabank": 40000, "feeWeb": 0, "bca": 160000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 22, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website (Auto 20% SeaBank)"}, {"id": 23, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 200000, "seabank": 40000, "feeWeb": 0, "bca": 160000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 24, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website - Tembus Omzet Rp2 Juta (Auto 20% SeaBank)"}, {"id": 25, "tanggal": "2026-11-14", "tipe": "Pengeluaran", "pos": "Biaya Iklan (Ads)", "deskripsi": "Biaya Iklan (Ads) - 14 Nov", "kanal": "BCA", "nominal": 30000, "seabank": 0, "feeWeb": 0, "bca": -30000, "catatan": "Biaya promosi & iklan harian akhir pekan"}, {"id": 26, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website (Auto 20% SeaBank)"}, {"id": 27, "tanggal": "2026-11-14", "tipe": "Pengeluaran", "pos": "Pembelian Headset", "deskripsi": "Pembelian Headset", "kanal": "BCA", "nominal": 29000, "seabank": 0, "feeWeb": 0, "bca": -29000, "catatan": "Perlengkapan audio / kebutuhan pribadi"}, {"id": 28, "tanggal": "2026-11-14", "tipe": "Pengeluaran", "pos": "Pembelian Face Wash", "deskripsi": "Pembelian Face Wash", "kanal": "BCA", "nominal": 48000, "seabank": 0, "feeWeb": 0, "bca": -48000, "catatan": "Perawatan diri / kebutuhan pribadi"}, {"id": 29, "tanggal": "2026-11-16", "tipe": "Pengeluaran", "pos": "Langganan Google AI & ElevenLabs", "deskripsi": "Biaya Langganan Google AI & ElevenLabs", "kanal": "BCA", "nominal": 201000, "seabank": 0, "feeWeb": 0, "bca": -201000, "catatan": "Rekonsiliasi alokasi Google AI & ElevenLabs (Saldo BCA Rp600.000)"}, {"id": 30, "tanggal": "2026-11-16", "tipe": "Pengeluaran", "pos": "Pembelian Rokok", "deskripsi": "Pembelian Rokok 1 Slop", "kanal": "BCA", "nominal": 180000, "seabank": 0, "feeWeb": 0, "bca": -180000, "catatan": "Pembelian rokok 1 slop (16 Nov)"}, {"id": 31, "tanggal": "2026-11-17", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 32, "tanggal": "2026-11-17", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 33, "tanggal": "2026-11-17", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 34, "tanggal": "2026-11-18", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 35, "tanggal": "2026-11-18", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 36, "tanggal": "2026-11-18", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 37, "tanggal": "2026-11-18", "tipe": "Pengeluaran", "pos": "Uang Mamah & Beli Parfum", "deskripsi": "Uang untuk Mamah", "kanal": "BCA", "nominal": 100000, "seabank": 0, "feeWeb": 0, "bca": -100000, "catatan": "Alokasi uang untuk Mamah (18 Nov)"}, {"id": 38, "tanggal": "2026-11-19", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 39, "tanggal": "2026-11-20", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 40, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 41, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 42, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 43, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 44, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 45, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-3 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 46, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-4 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 47, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-5 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 48, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 49, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-6 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 50, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-7 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 51, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 52, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 53, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 54, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 55, "tanggal": "2026-11-23", "tipe": "Pengeluaran", "pos": "Bayar Kosan", "deskripsi": "Pembayaran Sewa Kosan", "kanal": "BCA", "nominal": 1200000, "seabank": 0, "feeWeb": 0, "bca": -1200000, "catatan": "Pembayaran sewa kosan (23 Nov)"}, {"id": 56, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 57, "tanggal": "2026-11-24", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 58, "tanggal": "2026-11-24", "tipe": "Pengeluaran", "pos": "Langganan CapCut", "deskripsi": "Biaya Langganan CapCut", "kanal": "BCA", "nominal": 160000, "seabank": 0, "feeWeb": 0, "bca": -160000, "catatan": "Biaya langganan editing video CapCut (24 Nov)"}, {"id": 59, "tanggal": "2026-11-24", "tipe": "Pengeluaran", "pos": "Pembelian Pulsa", "deskripsi": "Pembelian Pulsa & Kuota", "kanal": "BCA", "nominal": 25000, "seabank": 0, "feeWeb": 0, "bca": -25000, "catatan": "Utilitas komunikasi harian (24 Nov)"}, {"id": 60, "tanggal": "2026-11-24", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 61, "tanggal": "2026-11-24", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 62, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 63, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 64, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 65, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 66, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-3 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 67, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-4 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 68, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp ke-2 (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 69, "tanggal": "2026-11-26", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 70, "tanggal": "2026-11-26", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 71, "tanggal": "2026-11-27", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 72, "tanggal": "2026-11-27", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}]/*__DATA_END__*/;
+    const INITIAL_TRANSACTIONS = /*__DATA_START__*/[{"id": 1, "tanggal": "2026-11-08", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 575000, "seabank": 0, "feeWeb": 0, "bca": 575000, "catatan": "Sumber pendapatan Ebook (Web)"}, {"id": 2, "tanggal": "2026-11-08", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 125000, "seabank": 0, "feeWeb": 0, "bca": 125000, "catatan": "Sumber pendapatan Ebook (WA)"}, {"id": 3, "tanggal": "2026-11-08", "tipe": "Pengeluaran", "pos": "Pengeluaran Harian 8 Nov", "deskripsi": "Pengeluaran Harian 8 November", "kanal": "BCA", "nominal": 40000, "seabank": 0, "feeWeb": 0, "bca": -40000, "catatan": "Operasional / Umum (8 Nov)"}, {"id": 4, "tanggal": "2026-11-09", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 0, "feeWeb": 0, "bca": 75000, "catatan": "Sumber pendapatan Ebook (Web)"}, {"id": 5, "tanggal": "2026-11-09", "tipe": "Pengeluaran", "pos": "Pembelian Pulsa", "deskripsi": "Pembelian Pulsa & Kuota", "kanal": "BCA", "nominal": 22000, "seabank": 0, "feeWeb": 0, "bca": -22000, "catatan": "Utilitas komunikasi harian"}, {"id": 6, "tanggal": "2026-11-09", "tipe": "Pengeluaran", "pos": "Pajak Penjualan & Admin Bank", "deskripsi": "Potongan Pajak Penjualan & Biaya Admin Bank", "kanal": "BCA", "nominal": 39000, "seabank": 0, "feeWeb": 0, "bca": -39000, "catatan": "Rekonsiliasi potongan WD web & admin BCA"}, {"id": 7, "tanggal": "2026-11-09", "tipe": "Pengeluaran", "pos": "Uang Mamah & Beli Parfum", "deskripsi": "Uang untuk Mamah & Pembelian Parfum", "kanal": "BCA", "nominal": 200000, "seabank": 0, "feeWeb": 0, "bca": -200000, "catatan": "Keluarga & kebutuhan pribadi"}, {"id": 8, "tanggal": "2026-11-10", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 0, "feeWeb": 0, "bca": 75000, "catatan": "Sumber pendapatan Ebook (Web)"}, {"id": 9, "tanggal": "2026-11-10", "tipe": "Pengeluaran", "pos": "Biaya Langganan / Tools AI", "deskripsi": "Biaya Langganan / Tools AI", "kanal": "BCA", "nominal": 390000, "seabank": 0, "feeWeb": 0, "bca": -390000, "catatan": "Investasi tools AI produksi konten"}, {"id": 10, "tanggal": "2026-11-10", "tipe": "Pengeluaran", "pos": "Biaya Iklan (Ads)", "deskripsi": "Biaya Iklan (Ads) - 10 Nov", "kanal": "BCA", "nominal": 50000, "seabank": 0, "feeWeb": 0, "bca": -50000, "catatan": "Promosi & pemasaran konten/ebook"}, {"id": 11, "tanggal": "2026-11-10", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 75000, "seabank": 0, "feeWeb": 0, "bca": 75000, "catatan": "Sumber pendapatan Ebook (WA)"}, {"id": 12, "tanggal": "2026-11-10", "tipe": "Tabungan", "pos": "Tabungan - SeaBank", "deskripsi": "Alokasi Tabungan Awal dari BCA ke SeaBank", "kanal": "BCA -> SeaBank", "nominal": 37000, "seabank": 37000, "feeWeb": 0, "bca": -37000, "catatan": "Alokasi manual sebelum aturan otomatis 20% aktif"}, {"id": 13, "tanggal": "2026-11-10", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 14, "tanggal": "2026-11-11", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 125000, "seabank": 25000, "feeWeb": 0, "bca": 100000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 15, "tanggal": "2026-11-11", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 16, "tanggal": "2026-11-11", "tipe": "Pengeluaran", "pos": "Pembuatan / Langganan Landing Page", "deskripsi": "Biaya Pembuatan / Langganan Landing Page", "kanal": "BCA", "nominal": 139000, "seabank": 0, "feeWeb": 0, "bca": -139000, "catatan": "Infrastruktur website & konversi penjualan ebook"}, {"id": 17, "tanggal": "2026-11-11", "tipe": "Pengeluaran", "pos": "Biaya Iklan (Ads)", "deskripsi": "Biaya Iklan (Ads) - 11 Nov", "kanal": "BCA", "nominal": 20000, "seabank": 0, "feeWeb": 0, "bca": -20000, "catatan": "Tambahan biaya promosi & iklan harian"}, {"id": 18, "tanggal": "2026-11-13", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 225000, "seabank": 45000, "feeWeb": 0, "bca": 180000, "catatan": "Penjualan 3 eks ebook via website (Auto 20% SeaBank)"}, {"id": 19, "tanggal": "2026-11-13", "tipe": "Pengeluaran", "pos": "Pembelian Rokok", "deskripsi": "Pembelian Rokok Eceran", "kanal": "BCA", "nominal": 20000, "seabank": 0, "feeWeb": 0, "bca": -20000, "catatan": "Konsumsi pribadi harian (13 Nov)"}, {"id": 20, "tanggal": "2026-11-13", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website (Auto 20% SeaBank)"}, {"id": 21, "tanggal": "2026-11-13", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 200000, "seabank": 40000, "feeWeb": 0, "bca": 160000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 22, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website (Auto 20% SeaBank)"}, {"id": 23, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 200000, "seabank": 40000, "feeWeb": 0, "bca": 160000, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank)"}, {"id": 24, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website - Tembus Omzet Rp2 Juta (Auto 20% SeaBank)"}, {"id": 25, "tanggal": "2026-11-14", "tipe": "Pengeluaran", "pos": "Biaya Iklan (Ads)", "deskripsi": "Biaya Iklan (Ads) - 14 Nov", "kanal": "BCA", "nominal": 30000, "seabank": 0, "feeWeb": 0, "bca": -30000, "catatan": "Biaya promosi & iklan harian akhir pekan"}, {"id": 26, "tanggal": "2026-11-14", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan 1 eks ebook via website (Auto 20% SeaBank)"}, {"id": 27, "tanggal": "2026-11-14", "tipe": "Pengeluaran", "pos": "Pembelian Headset", "deskripsi": "Pembelian Headset", "kanal": "BCA", "nominal": 29000, "seabank": 0, "feeWeb": 0, "bca": -29000, "catatan": "Perlengkapan audio / kebutuhan pribadi"}, {"id": 28, "tanggal": "2026-11-14", "tipe": "Pengeluaran", "pos": "Pembelian Face Wash", "deskripsi": "Pembelian Face Wash", "kanal": "BCA", "nominal": 48000, "seabank": 0, "feeWeb": 0, "bca": -48000, "catatan": "Perawatan diri / kebutuhan pribadi"}, {"id": 29, "tanggal": "2026-11-16", "tipe": "Pengeluaran", "pos": "Langganan Google AI & ElevenLabs", "deskripsi": "Biaya Langganan Google AI & ElevenLabs", "kanal": "BCA", "nominal": 201000, "seabank": 0, "feeWeb": 0, "bca": -201000, "catatan": "Rekonsiliasi alokasi Google AI & ElevenLabs (Saldo BCA Rp600.000)"}, {"id": 30, "tanggal": "2026-11-16", "tipe": "Pengeluaran", "pos": "Pembelian Rokok", "deskripsi": "Pembelian Rokok 1 Slop", "kanal": "BCA", "nominal": 180000, "seabank": 0, "feeWeb": 0, "bca": -180000, "catatan": "Pembelian rokok 1 slop (16 Nov)"}, {"id": 31, "tanggal": "2026-11-17", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 32, "tanggal": "2026-11-17", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 33, "tanggal": "2026-11-17", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 34, "tanggal": "2026-11-18", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 35, "tanggal": "2026-11-18", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 36, "tanggal": "2026-11-18", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 37, "tanggal": "2026-11-18", "tipe": "Pengeluaran", "pos": "Uang Mamah & Beli Parfum", "deskripsi": "Uang untuk Mamah", "kanal": "BCA", "nominal": 100000, "seabank": 0, "feeWeb": 0, "bca": -100000, "catatan": "Alokasi uang untuk Mamah (18 Nov)"}, {"id": 38, "tanggal": "2026-11-19", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 39, "tanggal": "2026-11-20", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 40, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 41, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 42, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 43, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 44, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 45, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-3 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 46, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-4 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 47, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-5 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 48, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 49, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-6 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 50, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-7 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 51, "tanggal": "2026-11-21", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 52, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 53, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 54, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 0, "bca": 60000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 55, "tanggal": "2026-11-23", "tipe": "Pengeluaran", "pos": "Bayar Kosan", "deskripsi": "Pembayaran Sewa Kosan", "kanal": "BCA", "nominal": 1200000, "seabank": 0, "feeWeb": 0, "bca": -1200000, "catatan": "Pembayaran sewa kosan (23 Nov)"}, {"id": 56, "tanggal": "2026-11-23", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 57, "tanggal": "2026-11-24", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 58, "tanggal": "2026-11-24", "tipe": "Pengeluaran", "pos": "Langganan CapCut", "deskripsi": "Biaya Langganan CapCut", "kanal": "BCA", "nominal": 160000, "seabank": 0, "feeWeb": 0, "bca": -160000, "catatan": "Biaya langganan editing video CapCut (24 Nov)"}, {"id": 59, "tanggal": "2026-11-24", "tipe": "Pengeluaran", "pos": "Pembelian Pulsa", "deskripsi": "Pembelian Pulsa & Kuota", "kanal": "BCA", "nominal": 25000, "seabank": 0, "feeWeb": 0, "bca": -25000, "catatan": "Utilitas komunikasi harian (24 Nov)"}, {"id": 60, "tanggal": "2026-11-24", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 61, "tanggal": "2026-11-24", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 62, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 63, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 64, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 65, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 66, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-3 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 67, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-4 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 68, "tanggal": "2026-11-25", "tipe": "Pemasukan", "pos": "Ebook - Via WhatsApp", "deskripsi": "Penjualan Ebook dari WhatsApp", "kanal": "WhatsApp -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 0, "bca": 40000, "catatan": "Tambahan penjualan ebook via WhatsApp ke-2 (Auto 20% SeaBank, Bebas Fee Web)"}, {"id": 69, "tanggal": "2026-11-26", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 50000, "seabank": 10000, "feeWeb": 7500, "bca": 32500, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 70, "tanggal": "2026-11-26", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 71, "tanggal": "2026-11-27", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Penjualan ebook via website (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 72, "tanggal": "2026-11-27", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Tambahan penjualan ebook via website ke-2 (Auto 20% SeaBank & Fee Web 5%+Rp5.000)"}, {"id": 73, "tanggal": "2026-11-27", "tipe": "Pengeluaran", "pos": "Pembelian Pulsa", "deskripsi": "Pembelian Pulsa", "kanal": "BCA", "nominal": 50000, "seabank": 0, "feeWeb": 0, "bca": -50000, "catatan": "Pengeluaran via Megamind Finance"}, {"id": 74, "tanggal": "2026-11-27", "tipe": "Pemasukan", "pos": "Ebook - Via Website", "deskripsi": "Penjualan Ebook dari Website", "kanal": "Website -> BCA", "nominal": 75000, "seabank": 15000, "feeWeb": 8750, "bca": 51250, "catatan": "Auto 20% SeaBank & Fee Web 5%+Rp5.000"}]/*__DATA_END__*/;
 
     const STORAGE_KEY = 'megamind_finance_txs_v1';
     const PIN_KEY = 'megamind_finance_pin_v1';
@@ -913,6 +985,19 @@
       const val = Math.round(Number(n) || 0);
       const prefix = val < 0 ? '-Rp ' : 'Rp ';
       return prefix + Math.abs(val).toLocaleString('id-ID');
+    }
+
+    const DAY_NAMES_ID = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    const SHORT_MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+
+    function fmtDayDateLabel(dateStr) {
+      if (!dateStr || dateStr.length < 10) return dateStr || '-';
+      const p = dateStr.split('-');
+      const y = Number(p[0]), m = Number(p[1]) - 1, d = Number(p[2]);
+      const dt = new Date(y, m, d);
+      const dayName = DAY_NAMES_ID[dt.getDay()] || '';
+      const monName = SHORT_MONTHS_ID[m] || p[1];
+      return dayName + ', ' + String(d).padStart(2, '0') + ' ' + monName + ' ' + y;
     }
 
     function fmtMonthLabel(ym) {
@@ -1355,9 +1440,15 @@
       const fromDate = document.getElementById('histFromDate').value || '';
       const toDate = document.getElementById('histToDate').value || '';
       const selMonth = document.getElementById('histMonthSelect').value || '';
+      const isTabunganTab = historyFilter === 'Tabungan';
 
       let filtered = transactions.filter(t => {
-        if (historyFilter !== 'ALL' && t.tipe !== historyFilter) return false;
+        if (isTabunganTab) {
+          // Tampilkan tabungan manual DAN potongan otomatis 20% SeaBank dari setiap pemasukan
+          if (t.tipe !== 'Tabungan' && (Number(t.seabank) || 0) <= 0) return false;
+        } else if (historyFilter !== 'ALL' && t.tipe !== historyFilter) {
+          return false;
+        }
 
         if (dateMode === 'SINGLE' && singleDate) {
           if (t.tanggal !== singleDate) return false;
@@ -1369,14 +1460,16 @@
         }
 
         if (q) {
-          const hay = (t.tanggal + ' ' + t.pos + ' ' + t.deskripsi + ' ' + t.nominal + ' ' + t.catatan).toLowerCase();
+          const hay = (t.tanggal + ' ' + t.pos + ' ' + t.deskripsi + ' ' + t.nominal + ' ' + t.seabank + ' ' + t.catatan + ' seabank tabungan auto').toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
-      // Urutkan hasil
+      // Urutkan hasil (jika sedang di tab Tabungan, sortir nominal pakai nominal SeaBank)
       filtered.sort((a, b) => {
+        const amtA = isTabunganTab ? (Number(a.seabank) || 0) : (Number(a.nominal) || 0);
+        const amtB = isTabunganTab ? (Number(b.seabank) || 0) : (Number(b.nominal) || 0);
         if (sortOrder === 'DATE_DESC') {
           return b.tanggal.localeCompare(a.tanggal) || (b.id - a.id);
         }
@@ -1384,34 +1477,113 @@
           return a.tanggal.localeCompare(b.tanggal) || (a.id - b.id);
         }
         if (sortOrder === 'AMT_DESC') {
-          return (b.nominal - a.nominal) || b.tanggal.localeCompare(a.tanggal);
+          return (amtB - amtA) || b.tanggal.localeCompare(a.tanggal);
         }
         if (sortOrder === 'AMT_ASC') {
-          return (a.nominal - b.nominal) || b.tanggal.localeCompare(a.tanggal);
+          return (amtA - amtB) || b.tanggal.localeCompare(a.tanggal);
         }
         return 0;
       });
 
       // Hitung ringkasan live untuk hasil sortir
-      let sumIn = 0, sumOut = 0;
-      for (const t of filtered) {
-        if (t.tipe === 'Pemasukan') {
-          sumIn += t.nominal;
-          if (t.feeWeb > 0) sumOut += t.feeWeb;
-        } else if (t.tipe === 'Pengeluaran') {
-          sumOut += t.nominal;
+      const elLbl1 = document.getElementById('fsumLbl1');
+      const elLbl2 = document.getElementById('fsumLbl2');
+      const elLbl3 = document.getElementById('fsumLbl3');
+      const elVal1 = document.getElementById('fsumIn');
+      const elVal2 = document.getElementById('fsumOut');
+      const elVal3 = document.getElementById('fsumCount');
+      const elSub1 = document.getElementById('fsumSub1');
+      const elSub2 = document.getElementById('fsumSub2');
+      const elSub3 = document.getElementById('fsumSub3');
+
+      if (isTabunganTab) {
+        let sumSbAll = 0, sumAuto = 0, sumManual = 0, cntAuto = 0, cntManual = 0;
+        for (const t of filtered) {
+          const sbVal = Number(t.seabank) || 0;
+          sumSbAll += sbVal;
+          if (t.tipe === 'Tabungan') {
+            sumManual += sbVal;
+            cntManual += 1;
+          } else {
+            sumAuto += sbVal;
+            cntAuto += 1;
+          }
         }
+        elLbl1.textContent = 'Total SeaBank';
+        elVal1.className = 'fsum-val text-blue';
+        elVal1.textContent = fmtRp(sumSbAll);
+        elSub1.textContent = filtered.length + ' catatan';
+
+        elLbl2.textContent = 'Auto 20%';
+        elVal2.className = 'fsum-val text-green';
+        elVal2.textContent = fmtRp(sumAuto);
+        elSub2.textContent = cntAuto + 'x penjualan';
+
+        elLbl3.textContent = 'Manual';
+        elVal3.className = 'fsum-val text-blue';
+        elVal3.textContent = fmtRp(sumManual);
+        elSub3.textContent = cntManual + 'x transfer';
+      } else {
+        let sumIn = 0, sumOut = 0;
+        for (const t of filtered) {
+          if (t.tipe === 'Pemasukan') {
+            sumIn += t.nominal;
+            if (t.feeWeb > 0) sumOut += t.feeWeb;
+          } else if (t.tipe === 'Pengeluaran') {
+            sumOut += t.nominal;
+          }
+        }
+        elLbl1.textContent = 'Masuk (Filter)';
+        elVal1.className = 'fsum-val text-green';
+        elVal1.textContent = fmtRp(sumIn);
+        elSub1.textContent = '';
+
+        elLbl2.textContent = 'Keluar + Fee';
+        elVal2.className = 'fsum-val text-red';
+        elVal2.textContent = fmtRp(sumOut);
+        elSub2.textContent = '';
+
+        elLbl3.textContent = 'Transaksi';
+        elVal3.className = 'fsum-val text-blue';
+        elVal3.textContent = filtered.length + ' item';
+        elSub3.textContent = '';
       }
-      document.getElementById('fsumIn').textContent = fmtRp(sumIn);
-      document.getElementById('fsumOut').textContent = fmtRp(sumOut);
-      document.getElementById('fsumCount').textContent = filtered.length + ' item';
 
       if (filtered.length === 0) {
         box.innerHTML = '<div class="subtitle" style="text-align:center; padding:16px 0;">Tidak ada transaksi pada filter tanggal ini.</div>';
         return;
       }
 
-      box.innerHTML = filtered.map(t => {
+      // Helper render 1 baris transaksi
+      function renderTxRow(t) {
+        if (isTabunganTab) {
+          const isManual = t.tipe === 'Tabungan';
+          const sbAmt = Number(t.seabank) || 0;
+          if (isManual) {
+            return '<div class="tx-item">' +
+              '<div>' +
+                '<div class="tx-title">' + escapeHtml(t.pos) + '<span class="tag-manual">Manual</span></div>' +
+                '<div class="tx-meta">' + t.tanggal + ' • ' + escapeHtml(t.deskripsi) + '</div>' +
+              '</div>' +
+              '<div class="tx-right">' +
+                '<div class="tx-amt text-blue">+' + fmtRp(sbAmt) + '</div>' +
+                '<div class="tx-sub">' + escapeHtml(t.kanal) + '</div>' +
+                '<button class="del-btn" onclick="deleteTransaction(' + t.id + ')">Hapus</button>' +
+              '</div>' +
+            '</div>';
+          }
+          return '<div class="tx-item">' +
+            '<div>' +
+              '<div class="tx-title">Auto-Save 20% SeaBank<span class="tag-auto">Auto 20%</span></div>' +
+              '<div class="tx-meta">' + t.tanggal + ' • Dari ' + escapeHtml(t.pos) + ' (Omzet ' + fmtRp(t.nominal) + ')</div>' +
+            '</div>' +
+            '<div class="tx-right">' +
+              '<div class="tx-amt text-blue">+' + fmtRp(sbAmt) + '</div>' +
+              '<div class="tx-sub">Otomatis 20% → SeaBank</div>' +
+            '</div>' +
+          '</div>';
+        }
+
         const isIn = t.tipe === 'Pemasukan';
         const isOut = t.tipe === 'Pengeluaran';
         const cls = isIn ? 'text-green' : (isOut ? 'text-red' : 'text-blue');
@@ -1430,6 +1602,54 @@
             '<button class="del-btn" onclick="deleteTransaction(' + t.id + ')">Hapus</button>' +
           '</div>' +
         '</div>';
+      }
+
+      // Jika diurutkan berdasarkan tanggal, pisahkan tiap hari dengan garis horizontal tebal + total omzet harian
+      const groupByDate = (sortOrder === 'DATE_DESC' || sortOrder === 'DATE_ASC');
+      if (!groupByDate) {
+        box.innerHTML = filtered.map(renderTxRow).join('');
+        return;
+      }
+
+      const groups = [];
+      const groupMap = {};
+      for (const t of filtered) {
+        const d = t.tanggal || '-';
+        if (!groupMap[d]) {
+          const g = { date: d, items: [], omzet: 0, keluar: 0, seabank: 0 };
+          groupMap[d] = g;
+          groups.push(g);
+        }
+        const g = groupMap[d];
+        g.items.push(t);
+        if (t.tipe === 'Pemasukan') {
+          g.omzet += t.nominal;
+          if (t.feeWeb > 0) g.keluar += t.feeWeb;
+        } else if (t.tipe === 'Pengeluaran') {
+          g.keluar += t.nominal;
+        }
+        g.seabank += (Number(t.seabank) || 0);
+      }
+
+      box.innerHTML = groups.map((g, gIdx) => {
+        const divider = gIdx > 0 ? '<hr class="day-divider" />' : '';
+        let statsHtml = '';
+        if (isTabunganTab) {
+          statsHtml = '<span class="day-pill day-pill-sb">SeaBank +' + fmtRp(g.seabank) + '</span>';
+        } else if (historyFilter === 'Pengeluaran') {
+          statsHtml = '<span class="day-pill day-pill-out">Keluar ' + fmtRp(g.keluar) + '</span>';
+        } else {
+          statsHtml = '<span class="day-pill day-pill-in">Omzet ' + fmtRp(g.omzet) + '</span>';
+          if (g.keluar > 0 && historyFilter === 'ALL') {
+            statsHtml += '<span class="day-pill day-pill-out">Keluar ' + fmtRp(g.keluar) + '</span>';
+          }
+        }
+        return divider +
+          '<div class="day-header">' +
+            '<div class="day-date">' + fmtDayDateLabel(g.date) + ' <span class="subtitle">(' + g.items.length + ')</span></div>' +
+            '<div class="day-stats">' + statsHtml + '</div>' +
+          '</div>' +
+          g.items.map(renderTxRow).join('');
       }).join('');
     }
 
@@ -1589,7 +1809,7 @@
       updatePreview();
       renderAll();
       switchTab('dashboard');
-      showToast('Transaksi #' + nextId + ' tersimpan!');
+      showToast(currentType === 'Pemasukan' ? ('Transaksi #' + nextId + ' tersimpan! (+' + fmtRp(seabank) + ' masuk Tabungan SeaBank)') : ('Transaksi #' + nextId + ' tersimpan!'));
     }
 
     function deleteTransaction(id) {
@@ -1683,7 +1903,7 @@
     }
 
     function resetToExcelData() {
-      if (!confirm('Kembalikan seluruh data ke posisi Excel 27 November 2026 (72 transaksi)? Transaksi yang baru dicatat di browser ini akan terhapus.')) return;
+      if (!confirm('Kembalikan seluruh data ke posisi Excel 27 November 2026 (74 transaksi)? Transaksi yang baru dicatat di browser ini akan terhapus.')) return;
       transactions = JSON.parse(JSON.stringify(INITIAL_TRANSACTIONS));
       saveTransactions();
       renderAll();
